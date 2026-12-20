@@ -318,6 +318,7 @@
    "provider": "NVIDIA · via OpenRouter",
    "mono": "Nv",
    "short": "Nemotron 3.5 8B",
+   "logo": "/logos/nvidia.svg",
    "docs": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
    "pricing": "https://openrouter.ai/nvidia/nemotron-3.5-decision-8b",
    "isNew": true,
