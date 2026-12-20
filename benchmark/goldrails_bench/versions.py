@@ -42,7 +42,8 @@ from . import leaderboard_v2 as lv2
 
 # Version lineages on the board, oldest first. ``planned`` versions have no run yet.
 LINEAGES = {
-    "jev": {"label": "Jev (TypeSafe)", "vendor": "TypeSafe", "versions": ["jev-1.13.0", "jev-1.14.0"]},
+    "jev": {"label": "Jev (TypeSafe)", "vendor": "TypeSafe", "versions": ["jev-1.13.0", "jev-1.14.0"],
+            "planned": ["jev-1.16.0"]},   # hosted batch 5; moves to versions once scored
     "strands-decider-2b": {"label": "Strands Decider 2B (AWS)", "vendor": "AWS",
                            "versions": ["strands-decider-2b", "strands-decider-2b-v21", "strands-decider-2b-qwen35"]},
     "perplexity-decider": {"label": "Perplexity Decisions API", "vendor": "Perplexity",

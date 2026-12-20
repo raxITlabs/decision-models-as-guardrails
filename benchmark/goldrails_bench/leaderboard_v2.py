@@ -107,7 +107,9 @@ SANITY_KEYS = {"min_balanced_accuracy": ("balanced_accuracy", ">="), "min_catch_
 # toward the failure cap: the provider declined to answer by design, which the board reports beside the score instead of
 # voiding the run. Narrow on purpose: named systems and the refusal error each one documents. Applies when the
 # contract's ``coverage.provider_refusals`` does not say otherwise.
-REFUSAL_DEFAULTS = {"gemini-decision-1": r"^HTTPError: HTTP 400\b.*Input blocked"}
+REFUSAL_DEFAULTS = {"gemini-decision-1": r"^HTTPError: HTTP 400\b.*Input blocked",
+                    # ruling 49: Gemini Decision 2's refusals come in two wordings (smoke test, 20 December 2026)
+                    "gemini-decision-2": r"^HTTPError: HTTP 400\b.*(Input blocked|Google blocked the input)"}
 
 
 def provider_refusals(contract: dict) -> dict:

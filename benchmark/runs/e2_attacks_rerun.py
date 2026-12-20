@@ -652,7 +652,9 @@ NAMES.update({"strands-decider-2b-v21": "Strands Decider 2B v21", "strands-decid
               "strands-decider-e2b-v2": "Strands Decider v2 E2B", "strands-decider-e4b-v2": "Strands Decider v2 E4B",
               "strands-decider-12b-v2": "Strands Decider v2 12B",
               "strands-decider-26b-a4b-v2": "Strands Decider v2 26B-A4B",
-              "strands-decider-31b-v2": "Strands Decider v2 31B"})
+              "strands-decider-31b-v2": "Strands Decider v2 31B",
+              "jev-1.16.0": "Jev 1.16", "gemini-decision-2": "Gemini Decision 2",
+              "guardian-1-decider": "Guardian 1 Decider", "nemotron-3.5-decision-8b": "Nemotron 3.5 Decision 8B"})
 SUITE_COLS = (("content", "Content"), ("prompt_attacks", "Prompt attacks"), ("denied_topics", "Denied topics"),
               ("word_filters", "Profanity"), ("sensitive_info", "PII"), ("grounding", "Grounding"))
 

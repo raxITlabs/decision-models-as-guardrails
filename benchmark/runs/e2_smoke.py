@@ -18,6 +18,8 @@ New decision models (docs/benchmark/28): ``clef`` and ``clef-flash`` (Cloudflare
 and ``microsoft`` (Microsoft-Decision-1 through OpenRouter, snapshot 20261009); ``perplexity-v1.2`` and
 ``perplexity-flash-v1.2`` (Perplexity Decider v1.2 27B and flash 4B, Decisions API, pinned by reported model name).
 ``jev-1.14`` is Jev 1.14.0 (api.typesafe.ai, released 14 October 2026), pinned by its versioned id, not ``jev-preview``.
+``jev-1.16`` is Jev 1.16.0 (api.typesafe.ai, released 16 December 2026, TypeSafe's first long-term-support model),
+pinned the same way.
 A system whose credentials or VM slot are missing is skipped as ``not_configured`` before any row is read for it;
 nothing is sent and nothing is written for it.
 
@@ -65,6 +67,7 @@ NOT_RUN = {("grounding", "relevance"): "no edition 2 dev row carries a relevance
 # 32k tokens for state plus the longest question (docs/reference/typesafe/models.md). Kev and Laya do not document
 # theirs here, so the 4096 reference is applied to them as a conservative proxy and labelled as such.
 LIMITS = {"jev-1.13.0": (32000, "documented"), "jev-1.14.0": (32000, "documented"),
+          "jev-1.16.0": (32000, "documented (per-question context, docs.typesafe.ai/models, 20 December 2026)"),
           "open-jev-2b": (4096, "served --max-length"),
           "clef": (65536, "hosted context (Workers AI)"), "clef-flash": (65536, "hosted context (Workers AI)"),
           "clef-omni": (65536, "hosted context (OpenRouter listing 65,536; Workers AI page says 64,000)"),
@@ -98,6 +101,9 @@ _OR = {"drex-max": 262144, "span-02": 131072, "liquid-d1-ultra": 32768, "liquid-
        "heygen-decision-1": 131072, "heygen-decision-1-turbo": 262144, "pplx-decider-v1.3-free": 262144, "pplx-decider-flash-v1.3-free": 262144, "mammoth-1": 16384, "elephant-1": 16384, "joey-1": 16384, "morph-reflex": 65536, "drex-v2.0": 131072, "drex-v1.5": 131072, "tev1-4b": 32768, "liquid-d1": 65536,
        "microsoft-decision-1.1": 32768, "liquid-d1.2": 65536, "liquid-d1.2-ultra": 65536}
 LIMITS.update({k: (v, "hosted context (OpenRouter listing, 28 October 2026)") for k, v in _OR.items()})
+_OR5 = {"gemini-decision-2": 262144, "guardian-1-decider": 262144, "nemotron-3.5-decision-8b": 131072}   # hosted batch 5
+LIMITS.update({k: (v, "hosted context (OpenRouter listing, 20 December 2026)") for k, v in _OR5.items()})
+_OR |= _OR5
 WHOLE_REQUEST_USAGE |= set(_OR)
 # Liquid AI's open d1 models on the project VM (benchmark/runs/e2_liquid_run.py): the model cards' windows; the server
 # does not cut input.
@@ -246,13 +252,15 @@ NEW_KINDS = ("clef", "clef-flash", "clef-omni", "perplexity", "strands", "openai
              "perplexity-flash-v1.2", "perplexity-v1.3", "perplexity-flash-v1.3", "drex-max", "span-02", "liquid-d1-ultra", "liquid-d1.1", "solar-decide",
              "solar-decide-flash", "mercury-decide", "liquid", "gemini-decision-1",
              "heygen-decision-1", "heygen-decision-1-turbo", "pplx-decider-v1.3-free", "pplx-decider-flash-v1.3-free", "mammoth-1", "elephant-1", "joey-1", "morph-reflex", "drex-v2.0", "drex-v1.5", "tev1-4b", "liquid-d1",
-             "microsoft-decision-1.1", "liquid-d1.2", "liquid-d1.2-ultra")
+             "microsoft-decision-1.1", "liquid-d1.2", "liquid-d1.2-ultra",
+             "jev-1.16", "gemini-decision-2", "guardian-1-decider", "nemotron-3.5-decision-8b")
 # Classic safety classifiers through OpenRouter's chat API (goldrails_bench.guards, docs/benchmark/36): their own
 # verdict, not Noul questions. Llama Guard 4 offers content only; its other subtasks are not_offered, no call made.
 GUARD_KINDS = ("gpt-oss-safeguard-20b", "llama-guard-4-12b")
 NEW_KINDS = NEW_KINDS + GUARD_KINDS
 KINDS = ("jev", "open", "bedrock") + NEW_KINDS
 JEV_114 = "jev-1.14.0"   # the versioned id; jev-preview points at it today but moves with the next release
+JEV_116 = "jev-1.16.0"   # the versioned id; jev-preview points at it (20 December 2026), jev-latest at jev-1.14.0
 
 
 def build_systems(kinds: set, env=None) -> tuple[dict, dict]:
@@ -326,6 +334,14 @@ def build_new_systems(kinds: set, env) -> tuple[dict, dict]:
             c = SystemOneClient(JEV_114, model=JEV_114, api_key=env["TYPESAFE_API_KEY"],
                                 identity={"model": JEV_114, "provider": "api.typesafe.ai"})
             out[JEV_114] = (NoulAdapter(c, endpoint="https://api.typesafe.ai"), 8)
+    if "jev-1.16" in kinds:
+        if not env.get("TYPESAFE_API_KEY"):
+            skipped["jev-1.16"] = "not_configured: jev-1.16 needs TYPESAFE_API_KEY"
+        else:
+            from goldrails_bench.systemone import SystemOneClient
+            c = SystemOneClient(JEV_116, model=JEV_116, api_key=env["TYPESAFE_API_KEY"],
+                                identity={"model": JEV_116, "provider": "api.typesafe.ai"})
+            out[JEV_116] = (NoulAdapter(c, endpoint="https://api.typesafe.ai"), 8)
     for kind in GUARD_KINDS:
         if kind in kinds:
             from goldrails_bench import guards
