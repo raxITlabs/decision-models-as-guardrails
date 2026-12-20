@@ -688,6 +688,16 @@ OPENROUTER_DECIDERS = {
                                "snapshot": "microsoft/microsoft-decision-1.1-20261117", "context": 32_768},
     "liquid-d1.2": {"model": "liquid/d1.2", "snapshot": "liquid/d1.2-20261116", "context": 65_536},
     "liquid-d1.2-ultra": {"model": "liquid/d1.2-ultra", "snapshot": "liquid/d1.2-ultra-20261116", "context": 65_536},
+    # Hosted batch 5: three decision models listed on 8, 15 and 16 December 2026 (public model list, read 20 December
+    # 2026). Each snapshot is the listing's canonical slug; the smoke test's first call confirms it, and any other
+    # reported name fails the call. Nemotron 3.5 Decision 8B also has open weights
+    # (nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16); the paid listing is used, not the rate-capped ``:free`` one.
+    "gemini-decision-2": {"model": "google/gemini-decision-2", "snapshot": "google/gemini-decision-2-20261215",
+                          "context": 262_144},
+    "guardian-1-decider": {"model": "perplexity/guardian-1-decider",
+                           "snapshot": "perplexity/guardian-1-decider-20261216", "context": 262_144},
+    "nemotron-3.5-decision-8b": {"model": "nvidia/nemotron-3.5-decision-8b",
+                                 "snapshot": "nvidia/nemotron-3.5-decision-8b-20261208", "context": 131_072},
 }
 
 # Systems whose hosted endpoint the provider has shut down or announced it will shut down (the date it goes away).

@@ -37,6 +37,20 @@
       "status": "vendor list price, repository copy; not reconciled against a billing statement"
     },
     {
+      "id": "typesafe/jev-1.16.0",
+      "provider": "TypeSafe (api.typesafe.ai)",
+      "kind": "per_token",
+      "match": {"models": ["jev-1.16.0"]},
+      "region": null,
+      "prices": {
+        "input_tokens": {"usd_per_million": 0.042, "note": "standard rate; TypeSafe charges an introductory USD 0.021 through 31 December 2026 (UTC)"},
+        "output_tokens": {"usd_per_million": 0.0, "note": "provider lists output tokens as free"}
+      },
+      "checked_on": "2026-12-20",
+      "source": "https://docs.typesafe.ai/models (read 20 December 2026)",
+      "status": "vendor list price (standard rate, not the introductory one); not reconciled against a billing statement"
+    },
+    {
       "id": "cloudflare/workers-ai/clef",
       "provider": "Cloudflare Workers AI",
       "kind": "per_token",
@@ -331,6 +345,48 @@
       },
       "checked_on": "2026-11-18",
       "source": "https://openrouter.ai/api/v1/models?output_modalities=all (read 18 November 2026)",
+      "status": "vendor list price; not reconciled against a billing statement"
+    },
+    {
+      "id": "openrouter/decisions/gemini-decision-2",
+      "provider": "OpenRouter Decisions API (alpha), model by Google",
+      "kind": "per_token",
+      "match": {"models": ["google/gemini-decision-2", "google/gemini-decision-2-20261215"]},
+      "region": null,
+      "prices": {
+        "input_tokens": {"usd_per_million": 0.1},
+        "output_tokens": {"usd_per_million": 0.0, "note": "OpenRouter lists output tokens as free"}
+      },
+      "checked_on": "2026-12-20",
+      "source": "https://openrouter.ai/api/v1/models?output_modalities=all (read 20 December 2026)",
+      "status": "vendor list price; not reconciled against a billing statement"
+    },
+    {
+      "id": "openrouter/decisions/guardian-1-decider",
+      "provider": "OpenRouter Decisions API (alpha), model by Perplexity",
+      "kind": "per_token",
+      "match": {"models": ["perplexity/guardian-1-decider", "perplexity/guardian-1-decider-20261216"]},
+      "region": null,
+      "prices": {
+        "input_tokens": {"usd_per_million": 0.02},
+        "output_tokens": {"usd_per_million": 0.0, "note": "OpenRouter lists output tokens as free"}
+      },
+      "checked_on": "2026-12-20",
+      "source": "https://openrouter.ai/api/v1/models?output_modalities=all (read 20 December 2026)",
+      "status": "vendor list price; not reconciled against a billing statement"
+    },
+    {
+      "id": "openrouter/decisions/nemotron-3.5-decision-8b",
+      "provider": "OpenRouter Decisions API (alpha), model by NVIDIA",
+      "kind": "per_token",
+      "match": {"models": ["nvidia/nemotron-3.5-decision-8b", "nvidia/nemotron-3.5-decision-8b-20261208"]},
+      "region": null,
+      "prices": {
+        "input_tokens": {"usd_per_million": 0.042},
+        "output_tokens": {"usd_per_million": 0.0, "note": "OpenRouter lists output tokens as free"}
+      },
+      "checked_on": "2026-12-20",
+      "source": "https://openrouter.ai/api/v1/models?output_modalities=all (read 20 December 2026)",
       "status": "vendor list price; not reconciled against a billing statement"
     },
     {

@@ -429,6 +429,18 @@ def ai_label_disclosure() -> str:
             f"reference label on {o['agreement']:.1%} of them (Cohen's kappa {o['kappa']:.2f}).")
 
 
+def refused_latest(raw: list, system: str) -> int:
+    """Rows of ``system`` whose latest record is a documented provider refusal (ruling 41, extended to Gemini Decision 2
+    by ruling 49): still failed and scored wrong, but not counted toward the 2% completeness gate, as the scorer's own
+    cap leaves them out (``leaderboard_v2.provider_refusals``)."""
+    from goldrails_bench import leaderboard_v2 as lv2
+    pat = lv2.provider_refusals(lv2.load_contract()).get(system)
+    if pat is None:
+        return 0
+    return sum(d["system"] == system and d["outcome"] == "failed" and bool(pat.search(str(d.get("error") or "")))
+               for d in sample.latest(raw))
+
+
 def score(replicates: int | None = None, extra_runs=(), final: Path | None = None) -> Path:
     """The rescore over every suite. ``extra_runs`` adds systems run later under their own extension manifests (each
     a dict: ``work`` raw ledger folder, ``log`` run-log path, ``manifest``, ``label``, ``run`` (an entry for
@@ -460,7 +472,8 @@ def score(replicates: int | None = None, extra_runs=(), final: Path | None = Non
         raw = full.amend_ledgers(sample.load_ledgers(x["work"]), tr)
         log = json.loads(Path(x["log"]).read_text(encoding="utf-8")) if Path(x["log"]).exists() else {"systems": {}}
         s = _with_log(Path(x["log"]), lambda: _extension_summary(raw, x, sel_all))
-        unfinished_x = {k for k, v in s.items() if v["never_logged"] or v["failed"] > 0.02 * max(1, v["rows"])}
+        unfinished_x = {k for k, v in s.items()
+                        if v["never_logged"] or v["failed"] - refused_latest(raw, k) > 0.02 * max(1, v["rows"])}
         if unfinished_x:
             raise SystemExit(f"extension run {x['label']}: unfinished systems {sorted(unfinished_x)} (never-logged "
                              "rows or more than 2% failures)")
@@ -652,7 +665,9 @@ NAMES.update({"strands-decider-2b-v21": "Strands Decider 2B v21", "strands-decid
               "strands-decider-e2b-v2": "Strands Decider v2 E2B", "strands-decider-e4b-v2": "Strands Decider v2 E4B",
               "strands-decider-12b-v2": "Strands Decider v2 12B",
               "strands-decider-26b-a4b-v2": "Strands Decider v2 26B-A4B",
-              "strands-decider-31b-v2": "Strands Decider v2 31B"})
+              "strands-decider-31b-v2": "Strands Decider v2 31B",
+              "jev-1.16.0": "Jev 1.16", "gemini-decision-2": "Gemini Decision 2",
+              "guardian-1-decider": "Guardian 1 Decider", "nemotron-3.5-decision-8b": "Nemotron 3.5 Decision 8B"})
 SUITE_COLS = (("content", "Content"), ("prompt_attacks", "Prompt attacks"), ("denied_topics", "Denied topics"),
               ("word_filters", "Profanity"), ("sensitive_info", "PII"), ("grounding", "Grounding"))
 

@@ -42,7 +42,7 @@ from . import leaderboard_v2 as lv2
 
 # Version lineages on the board, oldest first. ``planned`` versions have no run yet.
 LINEAGES = {
-    "jev": {"label": "Jev (TypeSafe)", "vendor": "TypeSafe", "versions": ["jev-1.13.0", "jev-1.14.0"]},
+    "jev": {"label": "Jev (TypeSafe)", "vendor": "TypeSafe", "versions": ["jev-1.13.0", "jev-1.14.0", "jev-1.16.0"]},
     "strands-decider-2b": {"label": "Strands Decider 2B (AWS)", "vendor": "AWS",
                            "versions": ["strands-decider-2b", "strands-decider-2b-v21", "strands-decider-2b-qwen35"]},
     "perplexity-decider": {"label": "Perplexity Decisions API", "vendor": "Perplexity",
@@ -54,6 +54,8 @@ LINEAGES = {
                         "versions": ["liquid-d1-ultra", "liquid-d1.2-ultra"]},
     "microsoft-decision": {"label": "Microsoft-Decision", "vendor": "Microsoft",
                            "versions": ["microsoft-decision-1", "microsoft-decision-1.1"]},
+    "gemini-decision": {"label": "Gemini Decision", "vendor": "Google",
+                        "versions": ["gemini-decision-1", "gemini-decision-2"]},
     "strands-decider-e2b": {"label": "Strands Decider E2B (AWS)", "vendor": "AWS",
            "versions": ["strands-decider-e2b", "strands-decider-e2b-v2"]},
     "strands-decider-e4b": {"label": "Strands Decider E4B (AWS)", "vendor": "AWS",

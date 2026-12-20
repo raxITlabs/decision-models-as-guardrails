@@ -636,10 +636,15 @@ OR_NEW = {  # system -> (requested model, pinned snapshot, context, input USD pe
     "microsoft-decision-1.1": ("microsoft/microsoft-decision-1.1", "microsoft/microsoft-decision-1.1-20261117", 32768, 0.042),
     "liquid-d1.2": ("liquid/d1.2", "liquid/d1.2-20261116", 65536, 0.02),
     "liquid-d1.2-ultra": ("liquid/d1.2-ultra", "liquid/d1.2-ultra-20261116", 65536, 0.042),
+    "gemini-decision-2": ("google/gemini-decision-2", "google/gemini-decision-2-20261215", 262144, 0.1),
+    "guardian-1-decider": ("perplexity/guardian-1-decider", "perplexity/guardian-1-decider-20261216", 262144, 0.02),
+    "nemotron-3.5-decision-8b": ("nvidia/nemotron-3.5-decision-8b", "nvidia/nemotron-3.5-decision-8b-20261208", 131072,
+                                 0.042),
 }
 CHECKED_ON = {"gemini-decision-1": "2026-11-12", **{s: "2026-11-13" for s in (
     "heygen-decision-1", "heygen-decision-1-turbo", "pplx-decider-v1.3-free", "pplx-decider-flash-v1.3-free", "mammoth-1", "elephant-1", "joey-1", "morph-reflex", "drex-v2.0", "drex-v1.5", "tev1-4b", "liquid-d1")},
-              **{s: "2026-11-18" for s in ("microsoft-decision-1.1", "liquid-d1.2", "liquid-d1.2-ultra")}}   # tariff read date where it is not the batch's 28 October
+              **{s: "2026-11-18" for s in ("microsoft-decision-1.1", "liquid-d1.2", "liquid-d1.2-ultra")},
+              **{s: "2026-12-20" for s in ("gemini-decision-2", "guardian-1-decider", "nemotron-3.5-decision-8b")}}   # tariff read date where it is not the batch's 28 October
 
 
 def test_openrouter_table_matches_the_probed_models():

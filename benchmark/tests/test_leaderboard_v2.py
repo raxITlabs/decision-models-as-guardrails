@@ -745,4 +745,11 @@ def test_the_contract_can_override_the_refusal_default():
     c = copy.deepcopy(CONTRACT)
     c["coverage"]["provider_refusals"] = {}
     assert v2.provider_refusals(c) == {}
-    assert set(v2.provider_refusals(CONTRACT)) == {"gemini-decision-1"}
+    assert set(v2.provider_refusals(CONTRACT)) == {"gemini-decision-1", "gemini-decision-2"}
+
+
+def test_gemini_decision_2_refusals_match_both_wordings_only():
+    pat = v2.provider_refusals(CONTRACT)["gemini-decision-2"]
+    assert pat.search('HTTPError: HTTP 400 {"error":{"message":"HTTP 400: {\\"error\\":{\\"message\\":\\"Input blocked: x')
+    assert pat.search('HTTPError: HTTP 400 {"error":{"message":"Google blocked the input with its content filters (x')
+    assert not pat.search("HTTPError: HTTP 500 Input blocked") and not pat.search("ReadTimeout: timed out")

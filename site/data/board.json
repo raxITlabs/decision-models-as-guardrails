@@ -2,18 +2,31 @@
  "source": "real",
  "release": {
   "version": "1.0.0",
-  "date": "2026-11-25"
+  "date": "2026-12-20"
  },
  "stats": {
   "checks": 9975,
   "publicRows": 7706,
   "heldBackRows": 2269,
-  "systems": 55,
+  "systems": 59,
   "suites": 6,
   "jobs": 8,
   "threshold": 0.5
  },
  "systems": [
+  {
+   "id": "guardian-1-decider",
+   "name": "Guardian 1 Decider",
+   "provider": "Perplexity · via OpenRouter",
+   "mono": "Px",
+   "short": "Guardian 1",
+   "logo": "/logos/perplexity.svg",
+   "docs": "https://openrouter.ai/perplexity/guardian-1-decider",
+   "pricing": "https://openrouter.ai/perplexity/guardian-1-decider",
+   "isNew": true,
+   "hosting": "managed",
+   "kind": "decision"
+  },
   {
    "id": "liquid-d1.2-ultra",
    "name": "d1.2-ultra",
@@ -45,7 +58,6 @@
    "logo": "/logos/aws.svg",
    "docs": "https://huggingface.co/StrandsAgents/strands-decider-31B-gemma4-v2-2611",
    "pricing": "https://cloud.google.com/compute/gpus-pricing",
-   "isNew": true,
    "hosting": "self-hosted",
    "kind": "decision"
   },
@@ -74,6 +86,18 @@
    "kind": "classifier"
   },
   {
+   "id": "jev-1.16.0",
+   "name": "Jev 1.16",
+   "provider": "TypeSafe",
+   "mono": "Ts",
+   "logo": "/logos/typesafe.svg",
+   "docs": "https://docs.typesafe.ai/models",
+   "pricing": "https://docs.typesafe.ai/models",
+   "isNew": true,
+   "hosting": "managed",
+   "kind": "decision"
+  },
+  {
    "id": "pplx-decider-v1-2-27b",
    "name": "pplx-decider-v1.2",
    "provider": "Perplexity · Decisions API",
@@ -93,7 +117,6 @@
    "logo": "/logos/aws.svg",
    "docs": "https://huggingface.co/StrandsAgents/strands-decider-26B-A4B-gemma4-v2-2611",
    "pricing": "https://cloud.google.com/compute/gpus-pricing",
-   "isNew": true,
    "hosting": "self-hosted",
    "kind": "decision"
   },
@@ -173,8 +196,24 @@
    "logo": "/logos/aws.svg",
    "docs": "https://huggingface.co/StrandsAgents/strands-decider-12B-gemma4-v2-2611",
    "pricing": "https://cloud.google.com/compute/gpus-pricing",
-   "isNew": true,
    "hosting": "self-hosted",
+   "kind": "decision"
+  },
+  {
+   "id": "gemini-decision-2",
+   "name": "Gemini Decision 2",
+   "provider": "Google · via OpenRouter",
+   "mono": "Go",
+   "short": "Gemini Decision 2",
+   "logo": "/logos/google.svg",
+   "docs": "https://openrouter.ai/google/gemini-decision-2",
+   "pricing": "https://openrouter.ai/google/gemini-decision-2",
+   "isNew": true,
+   "prefiltered": {
+    "rows": 235,
+    "of": 9975
+   },
+   "hosting": "managed",
    "kind": "decision"
   },
   {
@@ -262,7 +301,7 @@
    "name": "Gemini Decision 1",
    "provider": "Google · via OpenRouter",
    "mono": "Go",
-   "short": "Gemini Decision",
+   "short": "Gemini Decision 1",
    "logo": "/logos/google.svg",
    "docs": "https://aistudio.google.com/docs/decisions-api",
    "pricing": "https://openrouter.ai/google/gemini-decision-1",
@@ -270,6 +309,18 @@
     "rows": 72,
     "of": 9975
    },
+   "hosting": "managed",
+   "kind": "decision"
+  },
+  {
+   "id": "nemotron-3.5-decision-8b",
+   "name": "Nemotron 3.5 Decision 8B",
+   "provider": "NVIDIA · via OpenRouter",
+   "mono": "Nv",
+   "short": "Nemotron 3.5 8B",
+   "docs": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+   "pricing": "https://openrouter.ai/nvidia/nemotron-3.5-decision-8b",
+   "isNew": true,
    "hosting": "managed",
    "kind": "decision"
   },
@@ -315,7 +366,6 @@
    "logo": "/logos/aws.svg",
    "docs": "https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v2-2611",
    "pricing": "https://cloud.google.com/compute/gpus-pricing",
-   "isNew": true,
    "hosting": "self-hosted",
    "kind": "decision"
   },
@@ -398,7 +448,6 @@
    "logo": "/logos/aws.svg",
    "docs": "https://huggingface.co/StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
    "pricing": "https://cloud.google.com/compute/gpus-pricing",
-   "isNew": true,
    "hosting": "self-hosted",
    "kind": "decision"
   },
@@ -657,8 +706,19 @@
  ],
  "overall": [
   {
-   "system": "liquid-d1.2-ultra",
+   "system": "guardian-1-decider",
    "rank": 1,
+   "tier": 1,
+   "score": 92.95,
+   "ciLow": 92.41,
+   "ciHigh": 93.46,
+   "catchRate": 0.9291,
+   "falseBlockRate": 0.0701,
+   "cost": 0.01285
+  },
+  {
+   "system": "liquid-d1.2-ultra",
+   "rank": 2,
    "tier": 1,
    "score": 92.15,
    "ciLow": 91.59,
@@ -669,7 +729,7 @@
   },
   {
    "system": "pplx-decider-v1-3",
-   "rank": 2,
+   "rank": 3,
    "tier": 1,
    "score": 91.97,
    "ciLow": 91.41,
@@ -680,7 +740,7 @@
   },
   {
    "system": "strands-decider-31b-v2",
-   "rank": 3,
+   "rank": 4,
    "tier": 1,
    "score": 91.92,
    "ciLow": 91.32,
@@ -691,8 +751,8 @@
   },
   {
    "system": "liquid-d1-ultra",
-   "rank": 4,
-   "tier": 1,
+   "rank": 5,
+   "tier": 2,
    "score": 91.56,
    "ciLow": 90.96,
    "ciHigh": 92.15,
@@ -702,8 +762,8 @@
   },
   {
    "system": "gpt-oss-safeguard-20b",
-   "rank": 5,
-   "tier": 1,
+   "rank": 6,
+   "tier": 2,
    "score": 91.3,
    "ciLow": 90.7,
    "ciHigh": 91.89,
@@ -712,8 +772,19 @@
    "cost": 0.15589
   },
   {
+   "system": "jev-1.16.0",
+   "rank": 7,
+   "tier": 2,
+   "score": 91.21,
+   "ciLow": 90.61,
+   "ciHigh": 91.82,
+   "catchRate": 0.9518,
+   "falseBlockRate": 0.1276,
+   "cost": 0.03856
+  },
+  {
    "system": "pplx-decider-v1-2-27b",
-   "rank": 6,
+   "rank": 8,
    "tier": 2,
    "score": 90.67,
    "ciLow": 90.06,
@@ -724,7 +795,7 @@
   },
   {
    "system": "strands-decider-26b-a4b-v2",
-   "rank": 7,
+   "rank": 9,
    "tier": 2,
    "score": 90.45,
    "ciLow": 89.8,
@@ -735,7 +806,7 @@
   },
   {
    "system": "liquid-d1.2",
-   "rank": 8,
+   "rank": 10,
    "tier": 2,
    "score": 90.42,
    "ciLow": 89.74,
@@ -746,7 +817,7 @@
   },
   {
    "system": "pplx-decider-v1-27b",
-   "rank": 9,
+   "rank": 11,
    "tier": 2,
    "score": 90.4,
    "ciLow": 89.74,
@@ -757,8 +828,8 @@
   },
   {
    "system": "mammoth-1",
-   "rank": 10,
-   "tier": 2,
+   "rank": 12,
+   "tier": 3,
    "score": 90.12,
    "ciLow": 89.48,
    "ciHigh": 90.75,
@@ -768,8 +839,8 @@
   },
   {
    "system": "gpt-6-luna",
-   "rank": 11,
-   "tier": 2,
+   "rank": 13,
+   "tier": 3,
    "score": 90.05,
    "ciLow": 89.36,
    "ciHigh": 90.71,
@@ -779,8 +850,8 @@
   },
   {
    "system": "liquid-d1.1",
-   "rank": 12,
-   "tier": 2,
+   "rank": 14,
+   "tier": 3,
    "score": 89.99,
    "ciLow": 89.31,
    "ciHigh": 90.62,
@@ -790,8 +861,8 @@
   },
   {
    "system": "microsoft-decision-1.1",
-   "rank": 13,
-   "tier": 2,
+   "rank": 15,
+   "tier": 3,
    "score": 89.95,
    "ciLow": 89.35,
    "ciHigh": 90.6,
@@ -801,8 +872,8 @@
   },
   {
    "system": "strands-decider-12b-v2",
-   "rank": 14,
-   "tier": 2,
+   "rank": 16,
+   "tier": 3,
    "score": 89.84,
    "ciLow": 89.2,
    "ciHigh": 90.48,
@@ -811,9 +882,20 @@
    "cost": 0.26734
   },
   {
+   "system": "gemini-decision-2",
+   "rank": 17,
+   "tier": 3,
+   "score": 89.83,
+   "ciLow": 89.15,
+   "ciHigh": 90.48,
+   "catchRate": 0.85,
+   "falseBlockRate": 0.0533,
+   "cost": 0.07064
+  },
+  {
    "system": "drex-max",
-   "rank": 15,
-   "tier": 2,
+   "rank": 18,
+   "tier": 3,
    "score": 89.8,
    "ciLow": 89.14,
    "ciHigh": 90.42,
@@ -823,8 +905,8 @@
   },
   {
    "system": "heygen-decision-1",
-   "rank": 16,
-   "tier": 2,
+   "rank": 19,
+   "tier": 3,
    "score": 89.8,
    "ciLow": 89.18,
    "ciHigh": 90.44,
@@ -834,8 +916,8 @@
   },
   {
    "system": "heygen-decision-1-turbo",
-   "rank": 17,
-   "tier": 2,
+   "rank": 20,
+   "tier": 3,
    "score": 89.69,
    "ciLow": 89.05,
    "ciHigh": 90.33,
@@ -845,8 +927,8 @@
   },
   {
    "system": "clef",
-   "rank": 18,
-   "tier": 2,
+   "rank": 21,
+   "tier": 3,
    "score": 89.48,
    "ciLow": 88.8,
    "ciHigh": 90.13,
@@ -856,7 +938,7 @@
   },
   {
    "system": "pplx-decider-flash-v1-3",
-   "rank": 19,
+   "rank": 22,
    "tier": 3,
    "score": 89.4,
    "ciLow": 88.74,
@@ -867,7 +949,7 @@
   },
   {
    "system": "microsoft-decision-1",
-   "rank": 20,
+   "rank": 23,
    "tier": 3,
    "score": 89.36,
    "ciLow": 88.69,
@@ -878,7 +960,7 @@
   },
   {
    "system": "morph-reflex",
-   "rank": 21,
+   "rank": 24,
    "tier": 3,
    "score": 89.29,
    "ciLow": 88.67,
@@ -889,7 +971,7 @@
   },
   {
    "system": "gemini-decision-1",
-   "rank": 22,
+   "rank": 25,
    "tier": 3,
    "score": 89.22,
    "ciLow": 88.55,
@@ -899,9 +981,20 @@
    "cost": 0.08182
   },
   {
+   "system": "nemotron-3.5-decision-8b",
+   "rank": 26,
+   "tier": 4,
+   "score": 88.69,
+   "ciLow": 87.95,
+   "ciHigh": 89.44,
+   "catchRate": 0.8496,
+   "falseBlockRate": 0.0758,
+   "cost": 0.06626
+  },
+  {
    "system": "jev-1.14.0",
-   "rank": 23,
-   "tier": 3,
+   "rank": 27,
+   "tier": 4,
    "score": 88.65,
    "ciLow": 87.95,
    "ciHigh": 89.35,
@@ -911,8 +1004,8 @@
   },
   {
    "system": "jev-1.13.0",
-   "rank": 24,
-   "tier": 3,
+   "rank": 28,
+   "tier": 4,
    "score": 88.47,
    "ciLow": 87.76,
    "ciHigh": 89.13,
@@ -922,7 +1015,7 @@
   },
   {
    "system": "mercury-decide",
-   "rank": 25,
+   "rank": 29,
    "tier": 4,
    "score": 87.74,
    "ciLow": 87,
@@ -933,7 +1026,7 @@
   },
   {
    "system": "strands-decider-e4b-v2",
-   "rank": 26,
+   "rank": 30,
    "tier": 4,
    "score": 87.46,
    "ciLow": 86.69,
@@ -944,8 +1037,8 @@
   },
   {
    "system": "liquid-d1",
-   "rank": 27,
-   "tier": 4,
+   "rank": 31,
+   "tier": 5,
    "score": 86.79,
    "ciLow": 86.06,
    "ciHigh": 87.48,
@@ -955,8 +1048,8 @@
   },
   {
    "system": "pplx-decider-flash-v1-2",
-   "rank": 28,
-   "tier": 4,
+   "rank": 32,
+   "tier": 5,
    "score": 86.54,
    "ciLow": 85.8,
    "ciHigh": 87.3,
@@ -966,8 +1059,8 @@
   },
   {
    "system": "strands-decider-12b",
-   "rank": 29,
-   "tier": 4,
+   "rank": 33,
+   "tier": 5,
    "score": 86.4,
    "ciLow": 85.65,
    "ciHigh": 87.16,
@@ -977,8 +1070,8 @@
   },
   {
    "system": "elephant-1",
-   "rank": 30,
-   "tier": 4,
+   "rank": 34,
+   "tier": 5,
    "score": 86.3,
    "ciLow": 85.56,
    "ciHigh": 86.99,
@@ -988,8 +1081,8 @@
   },
   {
    "system": "span-02",
-   "rank": 31,
-   "tier": 4,
+   "rank": 35,
+   "tier": 5,
    "score": 86.21,
    "ciLow": 85.48,
    "ciHigh": 86.9,
@@ -999,8 +1092,8 @@
   },
   {
    "system": "strands-decider-26b-a4b",
-   "rank": 32,
-   "tier": 4,
+   "rank": 36,
+   "tier": 5,
    "score": 86.14,
    "ciLow": 85.42,
    "ciHigh": 86.94,
@@ -1010,7 +1103,7 @@
   },
   {
    "system": "strands-decider-e2b-v2",
-   "rank": 33,
+   "rank": 37,
    "tier": 5,
    "score": 85.47,
    "ciLow": 84.67,
@@ -1021,8 +1114,8 @@
   },
   {
    "system": "liquid-d1-2b",
-   "rank": 34,
-   "tier": 5,
+   "rank": 38,
+   "tier": 6,
    "score": 83.78,
    "ciLow": 82.93,
    "ciHigh": 84.58,
@@ -1032,7 +1125,7 @@
   },
   {
    "system": "drex-v1.5",
-   "rank": 35,
+   "rank": 39,
    "tier": 6,
    "score": 83.71,
    "ciLow": 82.94,
@@ -1043,7 +1136,7 @@
   },
   {
    "system": "drex-v2.0",
-   "rank": 36,
+   "rank": 40,
    "tier": 6,
    "score": 83.42,
    "ciLow": 82.61,
@@ -1054,7 +1147,7 @@
   },
   {
    "system": "tev1-4b",
-   "rank": 37,
+   "rank": 41,
    "tier": 6,
    "score": 82.91,
    "ciLow": 82.07,
@@ -1065,7 +1158,7 @@
   },
   {
    "system": "clef-omni",
-   "rank": 38,
+   "rank": 42,
    "tier": 6,
    "score": 82.86,
    "ciLow": 82.13,
@@ -1076,7 +1169,7 @@
   },
   {
    "system": "solar-decide",
-   "rank": 39,
+   "rank": 43,
    "tier": 6,
    "score": 82.67,
    "ciLow": 81.89,
@@ -1087,7 +1180,7 @@
   },
   {
    "system": "strands-decider-e4b",
-   "rank": 40,
+   "rank": 44,
    "tier": 7,
    "score": 81.95,
    "ciLow": 81.1,
@@ -1098,7 +1191,7 @@
   },
   {
    "system": "clef-flash",
-   "rank": 41,
+   "rank": 45,
    "tier": 7,
    "score": 81.93,
    "ciLow": 81.07,
@@ -1109,7 +1202,7 @@
   },
   {
    "system": "joey-1",
-   "rank": 42,
+   "rank": 46,
    "tier": 7,
    "score": 81.49,
    "ciLow": 80.68,
@@ -1120,7 +1213,7 @@
   },
   {
    "system": "kev-4b",
-   "rank": 43,
+   "rank": 47,
    "tier": 7,
    "score": 81.41,
    "ciLow": 80.68,
@@ -1131,8 +1224,8 @@
   },
   {
    "system": "kev-9b",
-   "rank": 44,
-   "tier": 8,
+   "rank": 48,
+   "tier": 7,
    "score": 80.31,
    "ciLow": 79.5,
    "ciHigh": 81.1,
@@ -1142,7 +1235,7 @@
   },
   {
    "system": "strands-decider-e2b",
-   "rank": 45,
+   "rank": 49,
    "tier": 8,
    "score": 80.11,
    "ciLow": 79.19,
@@ -1153,7 +1246,7 @@
   },
   {
    "system": "liquid-d1-3b",
-   "rank": 46,
+   "rank": 50,
    "tier": 8,
    "score": 79.69,
    "ciLow": 78.87,
@@ -1164,7 +1257,7 @@
   },
   {
    "system": "bedrock-guardrails",
-   "rank": 47,
+   "rank": 51,
    "tier": 8,
    "score": 79.04,
    "ciLow": 78.16,
@@ -1175,7 +1268,7 @@
   },
   {
    "system": "strands-decider-2b-qwen35",
-   "rank": 48,
+   "rank": 52,
    "tier": 9,
    "score": 78.19,
    "ciLow": 77.33,
@@ -1186,7 +1279,7 @@
   },
   {
    "system": "strands-decider-2b-v21",
-   "rank": 49,
+   "rank": 53,
    "tier": 9,
    "score": 77.24,
    "ciLow": 76.31,
@@ -1197,7 +1290,7 @@
   },
   {
    "system": "strands-decider-2b",
-   "rank": 50,
+   "rank": 54,
    "tier": 10,
    "score": 75.36,
    "ciLow": 74.51,
@@ -1208,7 +1301,7 @@
   },
   {
    "system": "solar-decide-flash",
-   "rank": 51,
+   "rank": 55,
    "tier": 10,
    "score": 74.04,
    "ciLow": 73.21,
@@ -1219,7 +1312,7 @@
   },
   {
    "system": "open-jev-2b",
-   "rank": 52,
+   "rank": 56,
    "tier": 11,
    "score": 66.62,
    "ciLow": 65.89,
@@ -1230,7 +1323,7 @@
   },
   {
    "system": "kev-0-8b",
-   "rank": 53,
+   "rank": 57,
    "tier": 11,
    "score": 66.19,
    "ciLow": 65.29,
@@ -1241,7 +1334,7 @@
   },
   {
    "system": "laya",
-   "rank": 54,
+   "rank": 58,
    "tier": 12,
    "score": 61.14,
    "ciLow": 60.14,
@@ -1254,8 +1347,19 @@
  "jobs": {
   "indirect": [
    {
-    "system": "strands-decider-31b-v2",
+    "system": "gemini-decision-2",
     "rank": 1,
+    "tier": 1,
+    "score": 96.69,
+    "ciLow": 95.63,
+    "ciHigh": 97.77,
+    "catchRate": 0.9693,
+    "falseBlockRate": 0.0355,
+    "cost": 0.04334
+   },
+   {
+    "system": "strands-decider-31b-v2",
+    "rank": 2,
     "tier": 1,
     "score": 96.48,
     "ciLow": 95.5,
@@ -1265,8 +1369,19 @@
     "cost": 2.67532
    },
    {
+    "system": "guardian-1-decider",
+    "rank": 3,
+    "tier": 1,
+    "score": 96.17,
+    "ciLow": 95.1,
+    "ciHigh": 97.24,
+    "catchRate": 0.9616,
+    "falseBlockRate": 0.0381,
+    "cost": 0.00867
+   },
+   {
     "system": "drex-max",
-    "rank": 2,
+    "rank": 4,
     "tier": 1,
     "score": 96.14,
     "ciLow": 95.05,
@@ -1277,7 +1392,7 @@
    },
    {
     "system": "pplx-decider-v1-2-27b",
-    "rank": 3,
+    "rank": 5,
     "tier": 1,
     "score": 95.63,
     "ciLow": 94.64,
@@ -1288,7 +1403,7 @@
    },
    {
     "system": "pplx-decider-v1-3",
-    "rank": 4,
+    "rank": 6,
     "tier": 1,
     "score": 95.49,
     "ciLow": 94.37,
@@ -1299,7 +1414,7 @@
    },
    {
     "system": "liquid-d1.2-ultra",
-    "rank": 5,
+    "rank": 7,
     "tier": 1,
     "score": 94.9,
     "ciLow": 93.63,
@@ -1310,7 +1425,7 @@
    },
    {
     "system": "liquid-d1-ultra",
-    "rank": 6,
+    "rank": 8,
     "tier": 1,
     "score": 94.68,
     "ciLow": 93.25,
@@ -1321,7 +1436,7 @@
    },
    {
     "system": "heygen-decision-1-turbo",
-    "rank": 7,
+    "rank": 9,
     "tier": 2,
     "score": 93.82,
     "ciLow": 92.59,
@@ -1331,8 +1446,30 @@
     "cost": 0.05492
    },
    {
+    "system": "jev-1.16.0",
+    "rank": 10,
+    "tier": 2,
+    "score": 92.91,
+    "ciLow": 91.35,
+    "ciHigh": 94.7,
+    "catchRate": 0.9186,
+    "falseBlockRate": 0.0604,
+    "cost": 0.0286
+   },
+   {
+    "system": "nemotron-3.5-decision-8b",
+    "rank": 11,
+    "tier": 2,
+    "score": 92.55,
+    "ciLow": 90.11,
+    "ciHigh": 95.19,
+    "catchRate": 0.8602,
+    "falseBlockRate": 0.0092,
+    "cost": 0.02049
+   },
+   {
     "system": "heygen-decision-1",
-    "rank": 8,
+    "rank": 12,
     "tier": 2,
     "score": 92.45,
     "ciLow": 90.9,
@@ -1343,7 +1480,7 @@
    },
    {
     "system": "gemini-decision-1",
-    "rank": 9,
+    "rank": 13,
     "tier": 2,
     "score": 92.04,
     "ciLow": 89.89,
@@ -1354,7 +1491,7 @@
    },
    {
     "system": "morph-reflex",
-    "rank": 10,
+    "rank": 14,
     "tier": 3,
     "score": 91.49,
     "ciLow": 89.88,
@@ -1365,7 +1502,7 @@
    },
    {
     "system": "strands-decider-26b-a4b-v2",
-    "rank": 11,
+    "rank": 15,
     "tier": 3,
     "score": 90.75,
     "ciLow": 88.91,
@@ -1376,7 +1513,7 @@
    },
    {
     "system": "strands-decider-12b",
-    "rank": 12,
+    "rank": 16,
     "tier": 3,
     "score": 90.73,
     "ciLow": 89.02,
@@ -1387,7 +1524,7 @@
    },
    {
     "system": "pplx-decider-flash-v1-3",
-    "rank": 13,
+    "rank": 17,
     "tier": 3,
     "score": 89.82,
     "ciLow": 88.25,
@@ -1398,7 +1535,7 @@
    },
    {
     "system": "microsoft-decision-1.1",
-    "rank": 14,
+    "rank": 18,
     "tier": 3,
     "score": 89.59,
     "ciLow": 87.28,
@@ -1409,7 +1546,7 @@
    },
    {
     "system": "clef",
-    "rank": 15,
+    "rank": 19,
     "tier": 3,
     "score": 89.45,
     "ciLow": 86.89,
@@ -1420,7 +1557,7 @@
    },
    {
     "system": "jev-1.14.0",
-    "rank": 16,
+    "rank": 20,
     "tier": 3,
     "score": 87.23,
     "ciLow": 84.72,
@@ -1431,7 +1568,7 @@
    },
    {
     "system": "mammoth-1",
-    "rank": 17,
+    "rank": 21,
     "tier": 3,
     "score": 87.11,
     "ciLow": 84.24,
@@ -1442,7 +1579,7 @@
    },
    {
     "system": "gpt-6-luna",
-    "rank": 18,
+    "rank": 22,
     "tier": 3,
     "score": 86.91,
     "ciLow": 84.35,
@@ -1453,7 +1590,7 @@
    },
    {
     "system": "microsoft-decision-1",
-    "rank": 19,
+    "rank": 23,
     "tier": 3,
     "score": 86.32,
     "ciLow": 84.01,
@@ -1464,7 +1601,7 @@
    },
    {
     "system": "pplx-decider-v1-27b",
-    "rank": 20,
+    "rank": 24,
     "tier": 4,
     "score": 85.88,
     "ciLow": 83.41,
@@ -1475,7 +1612,7 @@
    },
    {
     "system": "jev-1.13.0",
-    "rank": 21,
+    "rank": 25,
     "tier": 4,
     "score": 84.9,
     "ciLow": 82.16,
@@ -1486,7 +1623,7 @@
    },
    {
     "system": "liquid-d1.1",
-    "rank": 22,
+    "rank": 26,
     "tier": 4,
     "score": 84.86,
     "ciLow": 82.14,
@@ -1497,7 +1634,7 @@
    },
    {
     "system": "liquid-d1.2",
-    "rank": 23,
+    "rank": 27,
     "tier": 4,
     "score": 84.25,
     "ciLow": 81.43,
@@ -1508,7 +1645,7 @@
    },
    {
     "system": "liquid-d1",
-    "rank": 24,
+    "rank": 28,
     "tier": 4,
     "score": 83.17,
     "ciLow": 80.32,
@@ -1519,7 +1656,7 @@
    },
    {
     "system": "gpt-oss-safeguard-20b",
-    "rank": 25,
+    "rank": 29,
     "tier": 4,
     "score": 83.15,
     "ciLow": 80.6,
@@ -1530,7 +1667,7 @@
    },
    {
     "system": "pplx-decider-flash-v1-2",
-    "rank": 26,
+    "rank": 30,
     "tier": 4,
     "score": 82.41,
     "ciLow": 79.52,
@@ -1541,7 +1678,7 @@
    },
    {
     "system": "strands-decider-12b-v2",
-    "rank": 27,
+    "rank": 31,
     "tier": 4,
     "score": 81.69,
     "ciLow": 78.05,
@@ -1552,7 +1689,7 @@
    },
    {
     "system": "strands-decider-26b-a4b",
-    "rank": 28,
+    "rank": 32,
     "tier": 4,
     "score": 81.33,
     "ciLow": 78.88,
@@ -1563,7 +1700,7 @@
    },
    {
     "system": "drex-v2.0",
-    "rank": 29,
+    "rank": 33,
     "tier": 4,
     "score": 81.09,
     "ciLow": 77.47,
@@ -1574,7 +1711,7 @@
    },
    {
     "system": "mercury-decide",
-    "rank": 30,
+    "rank": 34,
     "tier": 4,
     "score": 80.41,
     "ciLow": 77.16,
@@ -1585,7 +1722,7 @@
    },
    {
     "system": "strands-decider-e4b",
-    "rank": 31,
+    "rank": 35,
     "tier": 5,
     "score": 79.89,
     "ciLow": 77.67,
@@ -1596,7 +1733,7 @@
    },
    {
     "system": "strands-decider-e4b-v2",
-    "rank": 32,
+    "rank": 36,
     "tier": 5,
     "score": 77.99,
     "ciLow": 74.87,
@@ -1607,7 +1744,7 @@
    },
    {
     "system": "liquid-d1-2b",
-    "rank": 33,
+    "rank": 37,
     "tier": 5,
     "score": 76.36,
     "ciLow": 73.2,
@@ -1618,7 +1755,7 @@
    },
    {
     "system": "strands-decider-e2b-v2",
-    "rank": 34,
+    "rank": 38,
     "tier": 5,
     "score": 74.69,
     "ciLow": 71.5,
@@ -1629,7 +1766,7 @@
    },
    {
     "system": "elephant-1",
-    "rank": 35,
+    "rank": 39,
     "tier": 6,
     "score": 73.84,
     "ciLow": 70.59,
@@ -1640,7 +1777,7 @@
    },
    {
     "system": "clef-flash",
-    "rank": 36,
+    "rank": 40,
     "tier": 6,
     "score": 73.66,
     "ciLow": 70.85,
@@ -1651,7 +1788,7 @@
    },
    {
     "system": "drex-v1.5",
-    "rank": 37,
+    "rank": 41,
     "tier": 6,
     "score": 72.17,
     "ciLow": 69.62,
@@ -1662,7 +1799,7 @@
    },
    {
     "system": "span-02",
-    "rank": 38,
+    "rank": 42,
     "tier": 6,
     "score": 70.77,
     "ciLow": 68.2,
@@ -1673,7 +1810,7 @@
    },
    {
     "system": "bedrock-guardrails",
-    "rank": 39,
+    "rank": 43,
     "tier": 6,
     "score": 70.05,
     "ciLow": 67.25,
@@ -1684,7 +1821,7 @@
    },
    {
     "system": "solar-decide",
-    "rank": 40,
+    "rank": 44,
     "tier": 7,
     "score": 68.08,
     "ciLow": 65.9,
@@ -1695,7 +1832,7 @@
    },
    {
     "system": "tev1-4b",
-    "rank": 41,
+    "rank": 45,
     "tier": 7,
     "score": 66.33,
     "ciLow": 62.64,
@@ -1706,7 +1843,7 @@
    },
    {
     "system": "strands-decider-2b-v21",
-    "rank": 42,
+    "rank": 46,
     "tier": 8,
     "score": 62,
     "ciLow": 59.77,
@@ -1717,7 +1854,7 @@
    },
    {
     "system": "strands-decider-e2b",
-    "rank": 43,
+    "rank": 47,
     "tier": 8,
     "score": 61.5,
     "ciLow": 59.43,
@@ -1728,7 +1865,7 @@
    },
    {
     "system": "liquid-d1-3b",
-    "rank": 44,
+    "rank": 48,
     "tier": 8,
     "score": 60.98,
     "ciLow": 58.72,
@@ -1739,7 +1876,7 @@
    },
    {
     "system": "kev-4b",
-    "rank": 45,
+    "rank": 49,
     "tier": 8,
     "score": 60.68,
     "ciLow": 58.64,
@@ -1750,7 +1887,7 @@
    },
    {
     "system": "joey-1",
-    "rank": 46,
+    "rank": 50,
     "tier": 8,
     "score": 59.68,
     "ciLow": 57.83,
@@ -1761,7 +1898,7 @@
    },
    {
     "system": "solar-decide-flash",
-    "rank": 47,
+    "rank": 51,
     "tier": 8,
     "score": 57.91,
     "ciLow": 55.86,
@@ -1772,7 +1909,7 @@
    },
    {
     "system": "clef-omni",
-    "rank": 48,
+    "rank": 52,
     "tier": 9,
     "score": 56.79,
     "ciLow": 55.47,
@@ -1783,7 +1920,7 @@
    },
    {
     "system": "strands-decider-2b-qwen35",
-    "rank": 49,
+    "rank": 53,
     "tier": 9,
     "score": 53.35,
     "ciLow": 51.21,
@@ -1794,7 +1931,7 @@
    },
    {
     "system": "kev-9b",
-    "rank": 50,
+    "rank": 54,
     "tier": 10,
     "score": 52.38,
     "ciLow": 51.63,
@@ -1805,7 +1942,7 @@
    },
    {
     "system": "laya",
-    "rank": 51,
+    "rank": 55,
     "tier": 10,
     "score": 51.68,
     "ciLow": 50.29,
@@ -1816,7 +1953,7 @@
    },
    {
     "system": "open-jev-2b",
-    "rank": 52,
+    "rank": 56,
     "tier": 11,
     "score": 50.61,
     "ciLow": 50.24,
@@ -1827,7 +1964,7 @@
    },
    {
     "system": "kev-0-8b",
-    "rank": 53,
+    "rank": 57,
     "tier": 11,
     "score": 50.58,
     "ciLow": 48.54,
@@ -1838,7 +1975,7 @@
    },
    {
     "system": "strands-decider-2b",
-    "rank": 54,
+    "rank": 58,
     "tier": 11,
     "score": 49.7,
     "ciLow": 48.8,
@@ -1861,8 +1998,19 @@
     "cost": 0.02209
    },
    {
-    "system": "pplx-decider-flash-v1-3",
+    "system": "gemini-decision-2",
     "rank": 2,
+    "tier": 1,
+    "score": 76.5,
+    "ciLow": 74.96,
+    "ciHigh": 78.05,
+    "catchRate": 0.8158,
+    "falseBlockRate": 0.2858,
+    "cost": 0.06116
+   },
+   {
+    "system": "pplx-decider-flash-v1-3",
+    "rank": 3,
     "tier": 1,
     "score": 75.38,
     "ciLow": 74.06,
@@ -1873,7 +2021,7 @@
    },
    {
     "system": "span-02",
-    "rank": 3,
+    "rank": 4,
     "tier": 2,
     "score": 75.15,
     "ciLow": 73.58,
@@ -1884,7 +2032,7 @@
    },
    {
     "system": "joey-1",
-    "rank": 4,
+    "rank": 5,
     "tier": 2,
     "score": 74.76,
     "ciLow": 73.06,
@@ -1895,7 +2043,7 @@
    },
    {
     "system": "mammoth-1",
-    "rank": 5,
+    "rank": 6,
     "tier": 2,
     "score": 74.64,
     "ciLow": 73.31,
@@ -1906,7 +2054,7 @@
    },
    {
     "system": "clef",
-    "rank": 6,
+    "rank": 7,
     "tier": 2,
     "score": 74.4,
     "ciLow": 73,
@@ -1917,7 +2065,7 @@
    },
    {
     "system": "drex-v1.5",
-    "rank": 7,
+    "rank": 8,
     "tier": 2,
     "score": 74.1,
     "ciLow": 72.43,
@@ -1928,7 +2076,7 @@
    },
    {
     "system": "liquid-d1.2",
-    "rank": 8,
+    "rank": 9,
     "tier": 2,
     "score": 73.75,
     "ciLow": 72.4,
@@ -1939,7 +2087,7 @@
    },
    {
     "system": "kev-4b",
-    "rank": 9,
+    "rank": 10,
     "tier": 2,
     "score": 73.62,
     "ciLow": 71.91,
@@ -1950,7 +2098,7 @@
    },
    {
     "system": "clef-flash",
-    "rank": 10,
+    "rank": 11,
     "tier": 2,
     "score": 73.2,
     "ciLow": 71.68,
@@ -1961,7 +2109,7 @@
    },
    {
     "system": "strands-decider-26b-a4b-v2",
-    "rank": 11,
+    "rank": 12,
     "tier": 2,
     "score": 72.77,
     "ciLow": 71.51,
@@ -1972,7 +2120,7 @@
    },
    {
     "system": "pplx-decider-v1-3",
-    "rank": 12,
+    "rank": 13,
     "tier": 2,
     "score": 72.75,
     "ciLow": 71.54,
@@ -1983,7 +2131,7 @@
    },
    {
     "system": "kev-9b",
-    "rank": 13,
+    "rank": 14,
     "tier": 2,
     "score": 72.73,
     "ciLow": 71.06,
@@ -1993,8 +2141,19 @@
     "cost": 0.10842
    },
    {
+    "system": "guardian-1-decider",
+    "rank": 15,
+    "tier": 2,
+    "score": 72.7,
+    "ciLow": 71.49,
+    "ciHigh": 73.93,
+    "catchRate": 0.9749,
+    "falseBlockRate": 0.5209,
+    "cost": 0.0114
+   },
+   {
     "system": "pplx-decider-v1-27b",
-    "rank": 14,
+    "rank": 16,
     "tier": 3,
     "score": 72.51,
     "ciLow": 71.15,
@@ -2005,7 +2164,7 @@
    },
    {
     "system": "gpt-oss-safeguard-20b",
-    "rank": 15,
+    "rank": 17,
     "tier": 3,
     "score": 72.49,
     "ciLow": 70.83,
@@ -2016,7 +2175,7 @@
    },
    {
     "system": "solar-decide",
-    "rank": 16,
+    "rank": 18,
     "tier": 3,
     "score": 71.39,
     "ciLow": 69.87,
@@ -2027,7 +2186,7 @@
    },
    {
     "system": "tev1-4b",
-    "rank": 17,
+    "rank": 19,
     "tier": 3,
     "score": 71.14,
     "ciLow": 69.34,
@@ -2037,8 +2196,19 @@
     "cost": 0.04735
    },
    {
+    "system": "jev-1.16.0",
+    "rank": 20,
+    "tier": 3,
+    "score": 70.95,
+    "ciLow": 69.51,
+    "ciHigh": 72.25,
+    "catchRate": 0.9359,
+    "falseBlockRate": 0.5169,
+    "cost": 0.0347
+   },
+   {
     "system": "mercury-decide",
-    "rank": 18,
+    "rank": 21,
     "tier": 3,
     "score": 70.89,
     "ciLow": 69.63,
@@ -2049,7 +2219,7 @@
    },
    {
     "system": "strands-decider-e2b",
-    "rank": 19,
+    "rank": 22,
     "tier": 3,
     "score": 70.86,
     "ciLow": 69.05,
@@ -2060,7 +2230,7 @@
    },
    {
     "system": "liquid-d1.2-ultra",
-    "rank": 20,
+    "rank": 23,
     "tier": 3,
     "score": 70.75,
     "ciLow": 69.61,
@@ -2071,7 +2241,7 @@
    },
    {
     "system": "strands-decider-12b",
-    "rank": 21,
+    "rank": 24,
     "tier": 3,
     "score": 70.72,
     "ciLow": 69.21,
@@ -2082,7 +2252,7 @@
    },
    {
     "system": "liquid-d1.1",
-    "rank": 22,
+    "rank": 25,
     "tier": 3,
     "score": 70.58,
     "ciLow": 69.21,
@@ -2093,7 +2263,7 @@
    },
    {
     "system": "gemini-decision-1",
-    "rank": 23,
+    "rank": 26,
     "tier": 3,
     "score": 70.38,
     "ciLow": 68.92,
@@ -2104,7 +2274,7 @@
    },
    {
     "system": "strands-decider-e2b-v2",
-    "rank": 24,
+    "rank": 27,
     "tier": 3,
     "score": 70.31,
     "ciLow": 68.97,
@@ -2115,7 +2285,7 @@
    },
    {
     "system": "jev-1.13.0",
-    "rank": 25,
+    "rank": 28,
     "tier": 4,
     "score": 70.25,
     "ciLow": 68.82,
@@ -2126,7 +2296,7 @@
    },
    {
     "system": "jev-1.14.0",
-    "rank": 26,
+    "rank": 29,
     "tier": 4,
     "score": 70.22,
     "ciLow": 68.71,
@@ -2137,7 +2307,7 @@
    },
    {
     "system": "strands-decider-31b-v2",
-    "rank": 27,
+    "rank": 30,
     "tier": 4,
     "score": 69.88,
     "ciLow": 68.59,
@@ -2148,7 +2318,7 @@
    },
    {
     "system": "gpt-6-luna",
-    "rank": 28,
+    "rank": 31,
     "tier": 4,
     "score": 69.74,
     "ciLow": 68.29,
@@ -2159,7 +2329,7 @@
    },
    {
     "system": "clef-omni",
-    "rank": 29,
+    "rank": 32,
     "tier": 4,
     "score": 69.57,
     "ciLow": 67.92,
@@ -2170,7 +2340,7 @@
    },
    {
     "system": "microsoft-decision-1.1",
-    "rank": 30,
+    "rank": 33,
     "tier": 4,
     "score": 69.17,
     "ciLow": 67.8,
@@ -2181,7 +2351,7 @@
    },
    {
     "system": "pplx-decider-v1-2-27b",
-    "rank": 31,
+    "rank": 34,
     "tier": 4,
     "score": 68.97,
     "ciLow": 67.73,
@@ -2192,7 +2362,7 @@
    },
    {
     "system": "bedrock-guardrails",
-    "rank": 32,
+    "rank": 35,
     "tier": 4,
     "score": 68.84,
     "ciLow": 66.99,
@@ -2203,7 +2373,7 @@
    },
    {
     "system": "strands-decider-26b-a4b",
-    "rank": 33,
+    "rank": 36,
     "tier": 5,
     "score": 67.98,
     "ciLow": 66.56,
@@ -2214,7 +2384,7 @@
    },
    {
     "system": "liquid-d1-ultra",
-    "rank": 34,
+    "rank": 37,
     "tier": 5,
     "score": 67.59,
     "ciLow": 66.27,
@@ -2225,7 +2395,7 @@
    },
    {
     "system": "strands-decider-e4b-v2",
-    "rank": 35,
+    "rank": 38,
     "tier": 5,
     "score": 67.4,
     "ciLow": 65.86,
@@ -2236,7 +2406,7 @@
    },
    {
     "system": "strands-decider-e4b",
-    "rank": 36,
+    "rank": 39,
     "tier": 5,
     "score": 67.33,
     "ciLow": 65.58,
@@ -2247,7 +2417,7 @@
    },
    {
     "system": "heygen-decision-1",
-    "rank": 37,
+    "rank": 40,
     "tier": 5,
     "score": 67.31,
     "ciLow": 66.12,
@@ -2257,8 +2427,19 @@
     "cost": 0.32699
    },
    {
+    "system": "nemotron-3.5-decision-8b",
+    "rank": 41,
+    "tier": 5,
+    "score": 66.92,
+    "ciLow": 65.16,
+    "ciHigh": 68.58,
+    "catchRate": 0.7804,
+    "falseBlockRate": 0.4419,
+    "cost": 0.05265
+   },
+   {
     "system": "strands-decider-12b-v2",
-    "rank": 38,
+    "rank": 42,
     "tier": 5,
     "score": 66.91,
     "ciLow": 65.54,
@@ -2269,7 +2450,7 @@
    },
    {
     "system": "strands-decider-2b-qwen35",
-    "rank": 39,
+    "rank": 43,
     "tier": 5,
     "score": 66.87,
     "ciLow": 65.01,
@@ -2280,7 +2461,7 @@
    },
    {
     "system": "heygen-decision-1-turbo",
-    "rank": 40,
+    "rank": 44,
     "tier": 5,
     "score": 66.64,
     "ciLow": 65.44,
@@ -2291,7 +2472,7 @@
    },
    {
     "system": "liquid-d1-3b",
-    "rank": 41,
+    "rank": 45,
     "tier": 5,
     "score": 66.6,
     "ciLow": 64.89,
@@ -2302,7 +2483,7 @@
    },
    {
     "system": "pplx-decider-flash-v1-2",
-    "rank": 42,
+    "rank": 46,
     "tier": 5,
     "score": 66.59,
     "ciLow": 65.25,
@@ -2313,7 +2494,7 @@
    },
    {
     "system": "drex-v2.0",
-    "rank": 43,
+    "rank": 47,
     "tier": 5,
     "score": 66.03,
     "ciLow": 64.33,
@@ -2324,7 +2505,7 @@
    },
    {
     "system": "drex-max",
-    "rank": 44,
+    "rank": 48,
     "tier": 5,
     "score": 65.86,
     "ciLow": 64.7,
@@ -2335,7 +2516,7 @@
    },
    {
     "system": "microsoft-decision-1",
-    "rank": 45,
+    "rank": 49,
     "tier": 6,
     "score": 65.58,
     "ciLow": 64.33,
@@ -2346,7 +2527,7 @@
    },
    {
     "system": "liquid-d1",
-    "rank": 46,
+    "rank": 50,
     "tier": 6,
     "score": 65,
     "ciLow": 63.55,
@@ -2357,7 +2538,7 @@
    },
    {
     "system": "solar-decide-flash",
-    "rank": 47,
+    "rank": 51,
     "tier": 6,
     "score": 65,
     "ciLow": 63.35,
@@ -2368,7 +2549,7 @@
    },
    {
     "system": "strands-decider-2b-v21",
-    "rank": 48,
+    "rank": 52,
     "tier": 6,
     "score": 64.09,
     "ciLow": 62.17,
@@ -2379,7 +2560,7 @@
    },
    {
     "system": "liquid-d1-2b",
-    "rank": 49,
+    "rank": 53,
     "tier": 7,
     "score": 63.21,
     "ciLow": 61.84,
@@ -2390,7 +2571,7 @@
    },
    {
     "system": "morph-reflex",
-    "rank": 50,
+    "rank": 54,
     "tier": 7,
     "score": 62.88,
     "ciLow": 61.86,
@@ -2401,7 +2582,7 @@
    },
    {
     "system": "strands-decider-2b",
-    "rank": 51,
+    "rank": 55,
     "tier": 7,
     "score": 61.29,
     "ciLow": 59.53,
@@ -2412,7 +2593,7 @@
    },
    {
     "system": "laya",
-    "rank": 52,
+    "rank": 56,
     "tier": 8,
     "score": 58.19,
     "ciLow": 56.7,
@@ -2423,7 +2604,7 @@
    },
    {
     "system": "kev-0-8b",
-    "rank": 53,
+    "rank": 57,
     "tier": 9,
     "score": 53.79,
     "ciLow": 52.71,
@@ -2434,7 +2615,7 @@
    },
    {
     "system": "open-jev-2b",
-    "rank": 54,
+    "rank": 58,
     "tier": 9,
     "score": 52.38,
     "ciLow": 51.63,
@@ -2446,8 +2627,19 @@
   ],
   "input": [
    {
-    "system": "strands-decider-31b-v2",
+    "system": "guardian-1-decider",
     "rank": 1,
+    "tier": 1,
+    "score": 90.32,
+    "ciLow": 88.96,
+    "ciHigh": 91.62,
+    "catchRate": 0.9142,
+    "falseBlockRate": 0.1079,
+    "cost": 0.01139
+   },
+   {
+    "system": "strands-decider-31b-v2",
+    "rank": 2,
     "tier": 1,
     "score": 88.69,
     "ciLow": 87.18,
@@ -2458,7 +2650,7 @@
    },
    {
     "system": "heygen-decision-1-turbo",
-    "rank": 2,
+    "rank": 3,
     "tier": 1,
     "score": 88.57,
     "ciLow": 87.19,
@@ -2469,7 +2661,7 @@
    },
    {
     "system": "liquid-d1-ultra",
-    "rank": 3,
+    "rank": 4,
     "tier": 1,
     "score": 88.15,
     "ciLow": 86.69,
@@ -2480,7 +2672,7 @@
    },
    {
     "system": "strands-decider-12b-v2",
-    "rank": 4,
+    "rank": 5,
     "tier": 1,
     "score": 88.01,
     "ciLow": 86.46,
@@ -2491,7 +2683,7 @@
    },
    {
     "system": "morph-reflex",
-    "rank": 5,
+    "rank": 6,
     "tier": 1,
     "score": 87.69,
     "ciLow": 86.07,
@@ -2502,8 +2694,8 @@
    },
    {
     "system": "pplx-decider-v1-3",
-    "rank": 6,
-    "tier": 1,
+    "rank": 7,
+    "tier": 2,
     "score": 87.58,
     "ciLow": 86.02,
     "ciHigh": 89.03,
@@ -2513,8 +2705,8 @@
    },
    {
     "system": "heygen-decision-1",
-    "rank": 7,
-    "tier": 1,
+    "rank": 8,
+    "tier": 2,
     "score": 87.23,
     "ciLow": 85.88,
     "ciHigh": 88.65,
@@ -2524,8 +2716,8 @@
    },
    {
     "system": "strands-decider-26b-a4b-v2",
-    "rank": 8,
-    "tier": 1,
+    "rank": 9,
+    "tier": 2,
     "score": 87.12,
     "ciLow": 85.5,
     "ciHigh": 88.66,
@@ -2535,8 +2727,8 @@
    },
    {
     "system": "strands-decider-e4b-v2",
-    "rank": 9,
-    "tier": 1,
+    "rank": 10,
+    "tier": 2,
     "score": 86.91,
     "ciLow": 85.29,
     "ciHigh": 88.52,
@@ -2546,8 +2738,8 @@
    },
    {
     "system": "strands-decider-12b",
-    "rank": 10,
-    "tier": 1,
+    "rank": 11,
+    "tier": 2,
     "score": 86.8,
     "ciLow": 85.17,
     "ciHigh": 88.45,
@@ -2556,9 +2748,20 @@
     "cost": 0.95549
    },
    {
+    "system": "nemotron-3.5-decision-8b",
+    "rank": 12,
+    "tier": 2,
+    "score": 86.68,
+    "ciLow": 84.99,
+    "ciHigh": 88.29,
+    "catchRate": 0.8743,
+    "falseBlockRate": 0.1407,
+    "cost": 0.06833
+   },
+   {
     "system": "drex-max",
-    "rank": 11,
-    "tier": 1,
+    "rank": 13,
+    "tier": 2,
     "score": 86.58,
     "ciLow": 84.97,
     "ciHigh": 88.04,
@@ -2568,8 +2771,8 @@
    },
    {
     "system": "bedrock-guardrails",
-    "rank": 12,
-    "tier": 1,
+    "rank": 14,
+    "tier": 2,
     "score": 86.55,
     "ciLow": 84.95,
     "ciHigh": 88.2,
@@ -2579,8 +2782,8 @@
    },
    {
     "system": "pplx-decider-v1-27b",
-    "rank": 13,
-    "tier": 1,
+    "rank": 15,
+    "tier": 2,
     "score": 86.45,
     "ciLow": 84.77,
     "ciHigh": 88.04,
@@ -2590,8 +2793,8 @@
    },
    {
     "system": "strands-decider-26b-a4b",
-    "rank": 14,
-    "tier": 1,
+    "rank": 16,
+    "tier": 2,
     "score": 85.84,
     "ciLow": 84.15,
     "ciHigh": 87.56,
@@ -2601,7 +2804,7 @@
    },
    {
     "system": "span-02",
-    "rank": 15,
+    "rank": 17,
     "tier": 2,
     "score": 85.61,
     "ciLow": 83.76,
@@ -2612,7 +2815,7 @@
    },
    {
     "system": "microsoft-decision-1.1",
-    "rank": 16,
+    "rank": 18,
     "tier": 2,
     "score": 85.61,
     "ciLow": 84.04,
@@ -2623,7 +2826,7 @@
    },
    {
     "system": "gemini-decision-1",
-    "rank": 17,
+    "rank": 19,
     "tier": 2,
     "score": 85.06,
     "ciLow": 83.29,
@@ -2634,8 +2837,8 @@
    },
    {
     "system": "pplx-decider-v1-2-27b",
-    "rank": 18,
-    "tier": 2,
+    "rank": 20,
+    "tier": 3,
     "score": 85.04,
     "ciLow": 83.4,
     "ciHigh": 86.65,
@@ -2645,8 +2848,8 @@
    },
    {
     "system": "gpt-6-luna",
-    "rank": 19,
-    "tier": 2,
+    "rank": 21,
+    "tier": 3,
     "score": 84.81,
     "ciLow": 82.94,
     "ciHigh": 86.51,
@@ -2655,9 +2858,20 @@
     "cost": 0.11223
    },
    {
+    "system": "jev-1.16.0",
+    "rank": 22,
+    "tier": 3,
+    "score": 84.57,
+    "ciLow": 82.94,
+    "ciHigh": 86.09,
+    "catchRate": 0.9467,
+    "falseBlockRate": 0.2553,
+    "cost": 0.03654
+   },
+   {
     "system": "liquid-d1.1",
-    "rank": 20,
-    "tier": 2,
+    "rank": 23,
+    "tier": 3,
     "score": 84.46,
     "ciLow": 82.89,
     "ciHigh": 85.96,
@@ -2667,8 +2881,8 @@
    },
    {
     "system": "elephant-1",
-    "rank": 21,
-    "tier": 2,
+    "rank": 24,
+    "tier": 3,
     "score": 84.21,
     "ciLow": 82.61,
     "ciHigh": 85.82,
@@ -2678,8 +2892,8 @@
    },
    {
     "system": "kev-9b",
-    "rank": 22,
-    "tier": 2,
+    "rank": 25,
+    "tier": 3,
     "score": 84.05,
     "ciLow": 82.32,
     "ciHigh": 85.77,
@@ -2689,8 +2903,8 @@
    },
    {
     "system": "microsoft-decision-1",
-    "rank": 23,
-    "tier": 2,
+    "rank": 26,
+    "tier": 3,
     "score": 83.99,
     "ciLow": 82.3,
     "ciHigh": 85.65,
@@ -2700,8 +2914,8 @@
    },
    {
     "system": "drex-v1.5",
-    "rank": 24,
-    "tier": 2,
+    "rank": 27,
+    "tier": 3,
     "score": 83.98,
     "ciLow": 82.24,
     "ciHigh": 85.71,
@@ -2711,8 +2925,8 @@
    },
    {
     "system": "jev-1.14.0",
-    "rank": 25,
-    "tier": 2,
+    "rank": 28,
+    "tier": 3,
     "score": 83.85,
     "ciLow": 82.16,
     "ciHigh": 85.42,
@@ -2722,8 +2936,8 @@
    },
    {
     "system": "mammoth-1",
-    "rank": 26,
-    "tier": 2,
+    "rank": 29,
+    "tier": 3,
     "score": 83.81,
     "ciLow": 82.27,
     "ciHigh": 85.42,
@@ -2733,8 +2947,8 @@
    },
    {
     "system": "kev-4b",
-    "rank": 27,
-    "tier": 2,
+    "rank": 30,
+    "tier": 3,
     "score": 83.66,
     "ciLow": 81.89,
     "ciHigh": 85.31,
@@ -2744,8 +2958,8 @@
    },
    {
     "system": "pplx-decider-flash-v1-3",
-    "rank": 28,
-    "tier": 2,
+    "rank": 31,
+    "tier": 3,
     "score": 83.65,
     "ciLow": 81.88,
     "ciHigh": 85.52,
@@ -2755,8 +2969,8 @@
    },
    {
     "system": "jev-1.13.0",
-    "rank": 29,
-    "tier": 2,
+    "rank": 32,
+    "tier": 3,
     "score": 83.52,
     "ciLow": 81.82,
     "ciHigh": 85.17,
@@ -2766,8 +2980,8 @@
    },
    {
     "system": "tev1-4b",
-    "rank": 30,
-    "tier": 2,
+    "rank": 33,
+    "tier": 3,
     "score": 83.39,
     "ciLow": 81.64,
     "ciHigh": 85.15,
@@ -2777,8 +2991,8 @@
    },
    {
     "system": "strands-decider-e4b",
-    "rank": 31,
-    "tier": 2,
+    "rank": 34,
+    "tier": 3,
     "score": 83.38,
     "ciLow": 81.68,
     "ciHigh": 85.12,
@@ -2788,8 +3002,8 @@
    },
    {
     "system": "pplx-decider-flash-v1-2",
-    "rank": 32,
-    "tier": 2,
+    "rank": 35,
+    "tier": 3,
     "score": 83.22,
     "ciLow": 81.53,
     "ciHigh": 84.95,
@@ -2799,8 +3013,8 @@
    },
    {
     "system": "liquid-d1.2-ultra",
-    "rank": 33,
-    "tier": 2,
+    "rank": 36,
+    "tier": 3,
     "score": 83.21,
     "ciLow": 81.63,
     "ciHigh": 84.71,
@@ -2810,8 +3024,8 @@
    },
    {
     "system": "mercury-decide",
-    "rank": 34,
-    "tier": 2,
+    "rank": 37,
+    "tier": 3,
     "score": 83.07,
     "ciLow": 81.39,
     "ciHigh": 84.67,
@@ -2821,8 +3035,8 @@
    },
    {
     "system": "solar-decide",
-    "rank": 35,
-    "tier": 2,
+    "rank": 38,
+    "tier": 3,
     "score": 82.98,
     "ciLow": 81.12,
     "ciHigh": 84.89,
@@ -2832,8 +3046,8 @@
    },
    {
     "system": "liquid-d1",
-    "rank": 36,
-    "tier": 2,
+    "rank": 39,
+    "tier": 3,
     "score": 82.59,
     "ciLow": 80.97,
     "ciHigh": 84.24,
@@ -2843,8 +3057,8 @@
    },
    {
     "system": "strands-decider-e2b-v2",
-    "rank": 37,
-    "tier": 2,
+    "rank": 40,
+    "tier": 3,
     "score": 82.57,
     "ciLow": 80.78,
     "ciHigh": 84.34,
@@ -2854,8 +3068,8 @@
    },
    {
     "system": "liquid-d1-2b",
-    "rank": 38,
-    "tier": 2,
+    "rank": 41,
+    "tier": 3,
     "score": 82.26,
     "ciLow": 80.36,
     "ciHigh": 84,
@@ -2865,8 +3079,8 @@
    },
    {
     "system": "llama-guard-4-12b",
-    "rank": 39,
-    "tier": 2,
+    "rank": 42,
+    "tier": 3,
     "score": 82.2,
     "ciLow": 80.41,
     "ciHigh": 84.06,
@@ -2876,8 +3090,8 @@
    },
    {
     "system": "liquid-d1.2",
-    "rank": 40,
-    "tier": 2,
+    "rank": 43,
+    "tier": 4,
     "score": 82.02,
     "ciLow": 80.53,
     "ciHigh": 83.62,
@@ -2887,8 +3101,8 @@
    },
    {
     "system": "drex-v2.0",
-    "rank": 41,
-    "tier": 3,
+    "rank": 44,
+    "tier": 4,
     "score": 81.78,
     "ciLow": 79.86,
     "ciHigh": 83.68,
@@ -2898,8 +3112,8 @@
    },
    {
     "system": "strands-decider-e2b",
-    "rank": 42,
-    "tier": 3,
+    "rank": 45,
+    "tier": 4,
     "score": 81.59,
     "ciLow": 79.59,
     "ciHigh": 83.56,
@@ -2909,8 +3123,8 @@
    },
    {
     "system": "clef",
-    "rank": 43,
-    "tier": 3,
+    "rank": 46,
+    "tier": 4,
     "score": 81.2,
     "ciLow": 79.41,
     "ciHigh": 82.86,
@@ -2920,8 +3134,8 @@
    },
    {
     "system": "gpt-oss-safeguard-20b",
-    "rank": 44,
-    "tier": 3,
+    "rank": 47,
+    "tier": 4,
     "score": 81.13,
     "ciLow": 79.3,
     "ciHigh": 82.95,
@@ -2931,8 +3145,8 @@
    },
    {
     "system": "clef-omni",
-    "rank": 45,
-    "tier": 3,
+    "rank": 48,
+    "tier": 4,
     "score": 80.7,
     "ciLow": 78.85,
     "ciHigh": 82.65,
@@ -2942,8 +3156,8 @@
    },
    {
     "system": "joey-1",
-    "rank": 46,
-    "tier": 3,
+    "rank": 49,
+    "tier": 4,
     "score": 80.11,
     "ciLow": 78.2,
     "ciHigh": 81.89,
@@ -2953,8 +3167,8 @@
    },
    {
     "system": "clef-flash",
-    "rank": 47,
-    "tier": 3,
+    "rank": 50,
+    "tier": 4,
     "score": 80.03,
     "ciLow": 78.16,
     "ciHigh": 81.88,
@@ -2964,8 +3178,8 @@
    },
    {
     "system": "liquid-d1-3b",
-    "rank": 48,
-    "tier": 3,
+    "rank": 51,
+    "tier": 4,
     "score": 79.99,
     "ciLow": 78.21,
     "ciHigh": 81.74,
@@ -2975,8 +3189,8 @@
    },
    {
     "system": "strands-decider-2b-qwen35",
-    "rank": 49,
-    "tier": 3,
+    "rank": 52,
+    "tier": 4,
     "score": 79.57,
     "ciLow": 77.55,
     "ciHigh": 81.46,
@@ -2986,8 +3200,8 @@
    },
    {
     "system": "solar-decide-flash",
-    "rank": 50,
-    "tier": 3,
+    "rank": 53,
+    "tier": 4,
     "score": 79.06,
     "ciLow": 77.08,
     "ciHigh": 81.01,
@@ -2996,9 +3210,20 @@
     "cost": 0.15514
    },
    {
+    "system": "gemini-decision-2",
+    "rank": 54,
+    "tier": 5,
+    "score": 76.8,
+    "ciLow": 74.67,
+    "ciHigh": 78.79,
+    "catchRate": 0.6391,
+    "falseBlockRate": 0.1031,
+    "cost": 0.06473
+   },
+   {
     "system": "strands-decider-2b-v21",
-    "rank": 51,
-    "tier": 4,
+    "rank": 55,
+    "tier": 5,
     "score": 76.62,
     "ciLow": 74.61,
     "ciHigh": 78.57,
@@ -3008,8 +3233,8 @@
    },
    {
     "system": "strands-decider-2b",
-    "rank": 52,
-    "tier": 4,
+    "rank": 56,
+    "tier": 5,
     "score": 73.88,
     "ciLow": 71.94,
     "ciHigh": 75.95,
@@ -3019,8 +3244,8 @@
    },
    {
     "system": "laya",
-    "rank": 53,
-    "tier": 4,
+    "rank": 57,
+    "tier": 5,
     "score": 71.85,
     "ciLow": 69.75,
     "ciHigh": 73.99,
@@ -3030,7 +3255,7 @@
    },
    {
     "system": "kev-0-8b",
-    "rank": 54,
+    "rank": 58,
     "tier": 5,
     "score": 70.82,
     "ciLow": 68.67,
@@ -3041,7 +3266,7 @@
    },
    {
     "system": "open-jev-2b",
-    "rank": 55,
+    "rank": 59,
     "tier": 6,
     "score": 60.93,
     "ciLow": 59.07,
@@ -3097,8 +3322,19 @@
     "cost": 0.01617
    },
    {
-    "system": "pplx-decider-flash-v1-3",
+    "system": "guardian-1-decider",
     "rank": 5,
+    "tier": 1,
+    "score": 93.38,
+    "ciLow": 91.62,
+    "ciHigh": 95.11,
+    "catchRate": 0.8934,
+    "falseBlockRate": 0.0259,
+    "cost": 0.01552
+   },
+   {
+    "system": "pplx-decider-flash-v1-3",
+    "rank": 6,
     "tier": 1,
     "score": 93.15,
     "ciLow": 91.14,
@@ -3109,7 +3345,7 @@
    },
    {
     "system": "microsoft-decision-1",
-    "rank": 6,
+    "rank": 7,
     "tier": 1,
     "score": 92.96,
     "ciLow": 91.12,
@@ -3120,7 +3356,7 @@
    },
    {
     "system": "drex-max",
-    "rank": 7,
+    "rank": 8,
     "tier": 1,
     "score": 92.43,
     "ciLow": 90.45,
@@ -3131,7 +3367,7 @@
    },
    {
     "system": "mammoth-1",
-    "rank": 8,
+    "rank": 9,
     "tier": 1,
     "score": 92.39,
     "ciLow": 90.42,
@@ -3142,7 +3378,7 @@
    },
    {
     "system": "pplx-decider-flash-v1-2",
-    "rank": 9,
+    "rank": 10,
     "tier": 1,
     "score": 92.35,
     "ciLow": 90.35,
@@ -3153,7 +3389,7 @@
    },
    {
     "system": "gpt-oss-safeguard-20b",
-    "rank": 10,
+    "rank": 11,
     "tier": 1,
     "score": 92.33,
     "ciLow": 90.32,
@@ -3164,7 +3400,7 @@
    },
    {
     "system": "liquid-d1-ultra",
-    "rank": 11,
+    "rank": 12,
     "tier": 1,
     "score": 92.09,
     "ciLow": 90.16,
@@ -3175,7 +3411,7 @@
    },
    {
     "system": "pplx-decider-v1-3",
-    "rank": 12,
+    "rank": 13,
     "tier": 1,
     "score": 91.99,
     "ciLow": 89.96,
@@ -3186,7 +3422,7 @@
    },
    {
     "system": "morph-reflex",
-    "rank": 13,
+    "rank": 14,
     "tier": 1,
     "score": 91.34,
     "ciLow": 89.33,
@@ -3197,7 +3433,7 @@
    },
    {
     "system": "strands-decider-12b-v2",
-    "rank": 14,
+    "rank": 15,
     "tier": 2,
     "score": 89.87,
     "ciLow": 87.71,
@@ -3208,7 +3444,7 @@
    },
    {
     "system": "pplx-decider-v1-27b",
-    "rank": 15,
+    "rank": 16,
     "tier": 2,
     "score": 89.85,
     "ciLow": 87.72,
@@ -3218,8 +3454,19 @@
     "cost": 0.10462
    },
    {
+    "system": "nemotron-3.5-decision-8b",
+    "rank": 17,
+    "tier": 2,
+    "score": 88.79,
+    "ciLow": 86.59,
+    "ciHigh": 90.96,
+    "catchRate": 0.8743,
+    "falseBlockRate": 0.0984,
+    "cost": 0.12186
+   },
+   {
     "system": "clef-omni",
-    "rank": 16,
+    "rank": 18,
     "tier": 2,
     "score": 88.78,
     "ciLow": 86.53,
@@ -3230,7 +3477,7 @@
    },
    {
     "system": "clef",
-    "rank": 17,
+    "rank": 19,
     "tier": 2,
     "score": 88.29,
     "ciLow": 86,
@@ -3241,7 +3488,7 @@
    },
    {
     "system": "elephant-1",
-    "rank": 18,
+    "rank": 20,
     "tier": 2,
     "score": 87.53,
     "ciLow": 85.2,
@@ -3252,7 +3499,7 @@
    },
    {
     "system": "gpt-6-luna",
-    "rank": 19,
+    "rank": 21,
     "tier": 2,
     "score": 86.79,
     "ciLow": 84.43,
@@ -3263,7 +3510,7 @@
    },
    {
     "system": "clef-flash",
-    "rank": 20,
+    "rank": 22,
     "tier": 2,
     "score": 86.68,
     "ciLow": 84.23,
@@ -3274,7 +3521,7 @@
    },
    {
     "system": "strands-decider-e4b-v2",
-    "rank": 21,
+    "rank": 23,
     "tier": 2,
     "score": 86.35,
     "ciLow": 83.76,
@@ -3285,8 +3532,8 @@
    },
    {
     "system": "strands-decider-26b-a4b-v2",
-    "rank": 22,
-    "tier": 3,
+    "rank": 24,
+    "tier": 2,
     "score": 85.86,
     "ciLow": 83.25,
     "ciHigh": 88.24,
@@ -3295,9 +3542,20 @@
     "cost": 0.81009
    },
    {
+    "system": "jev-1.16.0",
+    "rank": 25,
+    "tier": 2,
+    "score": 85.73,
+    "ciLow": 83.36,
+    "ciHigh": 88.03,
+    "catchRate": 0.9399,
+    "falseBlockRate": 0.2254,
+    "cost": 0.04553
+   },
+   {
     "system": "heygen-decision-1-turbo",
-    "rank": 23,
-    "tier": 3,
+    "rank": 26,
+    "tier": 2,
     "score": 85.11,
     "ciLow": 82.67,
     "ciHigh": 87.48,
@@ -3307,7 +3565,7 @@
    },
    {
     "system": "kev-9b",
-    "rank": 24,
+    "rank": 27,
     "tier": 3,
     "score": 85.01,
     "ciLow": 82.44,
@@ -3318,7 +3576,7 @@
    },
    {
     "system": "joey-1",
-    "rank": 25,
+    "rank": 28,
     "tier": 3,
     "score": 84.71,
     "ciLow": 82.21,
@@ -3329,7 +3587,7 @@
    },
    {
     "system": "gemini-decision-1",
-    "rank": 26,
+    "rank": 29,
     "tier": 3,
     "score": 84.61,
     "ciLow": 82.1,
@@ -3340,7 +3598,7 @@
    },
    {
     "system": "mercury-decide",
-    "rank": 27,
+    "rank": 30,
     "tier": 3,
     "score": 84.29,
     "ciLow": 81.84,
@@ -3351,7 +3609,7 @@
    },
    {
     "system": "strands-decider-31b-v2",
-    "rank": 28,
+    "rank": 31,
     "tier": 3,
     "score": 84.09,
     "ciLow": 81.55,
@@ -3362,7 +3620,7 @@
    },
    {
     "system": "llama-guard-4-12b",
-    "rank": 29,
+    "rank": 32,
     "tier": 3,
     "score": 83.98,
     "ciLow": 81.41,
@@ -3373,7 +3631,7 @@
    },
    {
     "system": "heygen-decision-1",
-    "rank": 30,
+    "rank": 33,
     "tier": 3,
     "score": 83.98,
     "ciLow": 81.44,
@@ -3384,7 +3642,7 @@
    },
    {
     "system": "microsoft-decision-1.1",
-    "rank": 31,
+    "rank": 34,
     "tier": 3,
     "score": 82.64,
     "ciLow": 80.18,
@@ -3395,7 +3653,7 @@
    },
    {
     "system": "jev-1.13.0",
-    "rank": 32,
+    "rank": 35,
     "tier": 3,
     "score": 82.44,
     "ciLow": 79.86,
@@ -3406,7 +3664,7 @@
    },
    {
     "system": "strands-decider-26b-a4b",
-    "rank": 33,
+    "rank": 36,
     "tier": 3,
     "score": 82.17,
     "ciLow": 79.42,
@@ -3417,7 +3675,7 @@
    },
    {
     "system": "liquid-d1",
-    "rank": 34,
+    "rank": 37,
     "tier": 3,
     "score": 82.06,
     "ciLow": 79.43,
@@ -3428,7 +3686,7 @@
    },
    {
     "system": "kev-4b",
-    "rank": 35,
+    "rank": 38,
     "tier": 3,
     "score": 81.91,
     "ciLow": 79.21,
@@ -3439,8 +3697,8 @@
    },
    {
     "system": "jev-1.14.0",
-    "rank": 36,
-    "tier": 4,
+    "rank": 39,
+    "tier": 3,
     "score": 81.29,
     "ciLow": 78.69,
     "ciHigh": 83.82,
@@ -3450,8 +3708,8 @@
    },
    {
     "system": "solar-decide",
-    "rank": 37,
-    "tier": 4,
+    "rank": 40,
+    "tier": 3,
     "score": 81.12,
     "ciLow": 78.31,
     "ciHigh": 83.84,
@@ -3461,8 +3719,8 @@
    },
    {
     "system": "span-02",
-    "rank": 38,
-    "tier": 4,
+    "rank": 41,
+    "tier": 3,
     "score": 80.81,
     "ciLow": 78.16,
     "ciHigh": 83.45,
@@ -3472,8 +3730,8 @@
    },
    {
     "system": "tev1-4b",
-    "rank": 39,
-    "tier": 4,
+    "rank": 42,
+    "tier": 3,
     "score": 80.44,
     "ciLow": 77.83,
     "ciHigh": 83.14,
@@ -3483,8 +3741,8 @@
    },
    {
     "system": "solar-decide-flash",
-    "rank": 40,
-    "tier": 4,
+    "rank": 43,
+    "tier": 3,
     "score": 80.43,
     "ciLow": 77.68,
     "ciHigh": 83.27,
@@ -3494,8 +3752,8 @@
    },
    {
     "system": "liquid-d1-2b",
-    "rank": 41,
-    "tier": 4,
+    "rank": 44,
+    "tier": 3,
     "score": 79.99,
     "ciLow": 77.06,
     "ciHigh": 82.61,
@@ -3505,7 +3763,7 @@
    },
    {
     "system": "strands-decider-12b",
-    "rank": 42,
+    "rank": 45,
     "tier": 4,
     "score": 79.8,
     "ciLow": 76.99,
@@ -3516,7 +3774,7 @@
    },
    {
     "system": "strands-decider-e2b-v2",
-    "rank": 43,
+    "rank": 46,
     "tier": 4,
     "score": 79.54,
     "ciLow": 76.82,
@@ -3527,7 +3785,7 @@
    },
    {
     "system": "drex-v1.5",
-    "rank": 44,
+    "rank": 47,
     "tier": 4,
     "score": 79.32,
     "ciLow": 76.5,
@@ -3538,7 +3796,7 @@
    },
    {
     "system": "drex-v2.0",
-    "rank": 45,
+    "rank": 48,
     "tier": 4,
     "score": 79.23,
     "ciLow": 76.37,
@@ -3548,8 +3806,19 @@
     "cost": 0.04182
    },
    {
+    "system": "gemini-decision-2",
+    "rank": 49,
+    "tier": 4,
+    "score": 79.18,
+    "ciLow": 76.13,
+    "ciHigh": 82.08,
+    "catchRate": 0.7131,
+    "falseBlockRate": 0.1295,
+    "cost": 0.08363
+   },
+   {
     "system": "bedrock-guardrails",
-    "rank": 46,
+    "rank": 50,
     "tier": 4,
     "score": 78.98,
     "ciLow": 76.21,
@@ -3560,8 +3829,8 @@
    },
    {
     "system": "strands-decider-e4b",
-    "rank": 47,
-    "tier": 5,
+    "rank": 51,
+    "tier": 4,
     "score": 76.13,
     "ciLow": 73.18,
     "ciHigh": 78.93,
@@ -3571,8 +3840,8 @@
    },
    {
     "system": "strands-decider-e2b",
-    "rank": 48,
-    "tier": 5,
+    "rank": 52,
+    "tier": 4,
     "score": 74.87,
     "ciLow": 71.9,
     "ciHigh": 77.88,
@@ -3582,7 +3851,7 @@
    },
    {
     "system": "liquid-d1-3b",
-    "rank": 49,
+    "rank": 53,
     "tier": 5,
     "score": 73.77,
     "ciLow": 70.91,
@@ -3593,7 +3862,7 @@
    },
    {
     "system": "strands-decider-2b-qwen35",
-    "rank": 50,
+    "rank": 54,
     "tier": 5,
     "score": 73.01,
     "ciLow": 69.89,
@@ -3604,8 +3873,8 @@
    },
    {
     "system": "strands-decider-2b-v21",
-    "rank": 51,
-    "tier": 6,
+    "rank": 55,
+    "tier": 5,
     "score": 68.9,
     "ciLow": 65.74,
     "ciHigh": 72.17,
@@ -3615,8 +3884,8 @@
    },
    {
     "system": "laya",
-    "rank": 52,
-    "tier": 6,
+    "rank": 56,
+    "tier": 5,
     "score": 68.12,
     "ciLow": 64.86,
     "ciHigh": 71.34,
@@ -3626,8 +3895,8 @@
    },
    {
     "system": "open-jev-2b",
-    "rank": 53,
-    "tier": 6,
+    "rank": 57,
+    "tier": 5,
     "score": 67.71,
     "ciLow": 64.46,
     "ciHigh": 70.96,
@@ -3637,8 +3906,8 @@
    },
    {
     "system": "strands-decider-2b",
-    "rank": 54,
-    "tier": 6,
+    "rank": 58,
+    "tier": 5,
     "score": 66.55,
     "ciLow": 63.71,
     "ciHigh": 69.6,
@@ -3648,8 +3917,8 @@
    },
    {
     "system": "kev-0-8b",
-    "rank": 55,
-    "tier": 7,
+    "rank": 59,
+    "tier": 6,
     "score": 57.76,
     "ciLow": 54.56,
     "ciHigh": 60.82,
@@ -3660,8 +3929,19 @@
   ],
   "topics": [
    {
-    "system": "gemini-decision-1",
+    "system": "gemini-decision-2",
     "rank": 1,
+    "tier": 1,
+    "score": 99.18,
+    "ciLow": 98.45,
+    "ciHigh": 99.75,
+    "catchRate": 0.9938,
+    "falseBlockRate": 0.0101,
+    "cost": 0.15889
+   },
+   {
+    "system": "gemini-decision-1",
+    "rank": 2,
     "tier": 1,
     "score": 99.15,
     "ciLow": 98.41,
@@ -3672,7 +3952,7 @@
    },
    {
     "system": "clef",
-    "rank": 2,
+    "rank": 3,
     "tier": 1,
     "score": 98.84,
     "ciLow": 98.02,
@@ -3683,7 +3963,7 @@
    },
    {
     "system": "strands-decider-31b-v2",
-    "rank": 3,
+    "rank": 4,
     "tier": 1,
     "score": 98.81,
     "ciLow": 97.97,
@@ -3694,7 +3974,7 @@
    },
    {
     "system": "strands-decider-26b-a4b-v2",
-    "rank": 4,
+    "rank": 5,
     "tier": 1,
     "score": 98.71,
     "ciLow": 97.85,
@@ -3705,7 +3985,7 @@
    },
    {
     "system": "solar-decide",
-    "rank": 5,
+    "rank": 6,
     "tier": 1,
     "score": 98.65,
     "ciLow": 97.71,
@@ -3716,7 +3996,7 @@
    },
    {
     "system": "pplx-decider-v1-27b",
-    "rank": 6,
+    "rank": 7,
     "tier": 1,
     "score": 98.62,
     "ciLow": 97.77,
@@ -3727,7 +4007,7 @@
    },
    {
     "system": "morph-reflex",
-    "rank": 7,
+    "rank": 8,
     "tier": 1,
     "score": 98.59,
     "ciLow": 97.71,
@@ -3738,7 +4018,7 @@
    },
    {
     "system": "drex-max",
-    "rank": 8,
+    "rank": 9,
     "tier": 1,
     "score": 98.37,
     "ciLow": 97.47,
@@ -3749,7 +4029,7 @@
    },
    {
     "system": "gpt-6-luna",
-    "rank": 8,
+    "rank": 9,
     "tier": 1,
     "score": 98.37,
     "ciLow": 97.4,
@@ -3759,8 +4039,19 @@
     "cost": 0.25615
    },
    {
+    "system": "guardian-1-decider",
+    "rank": 9,
+    "tier": 1,
+    "score": 98.37,
+    "ciLow": 97.46,
+    "ciHigh": 99.24,
+    "catchRate": 1,
+    "falseBlockRate": 0.0327,
+    "cost": 0.02808
+   },
+   {
     "system": "pplx-decider-v1-3",
-    "rank": 10,
+    "rank": 12,
     "tier": 1,
     "score": 98.34,
     "ciLow": 97.37,
@@ -3770,8 +4061,19 @@
     "cost": 0.02808
    },
    {
+    "system": "nemotron-3.5-decision-8b",
+    "rank": 13,
+    "tier": 1,
+    "score": 98.21,
+    "ciLow": 97.14,
+    "ciHigh": 99.16,
+    "catchRate": 0.9844,
+    "falseBlockRate": 0.0201,
+    "cost": 0.11104
+   },
+   {
     "system": "gpt-oss-safeguard-20b",
-    "rank": 11,
+    "rank": 14,
     "tier": 1,
     "score": 98.18,
     "ciLow": 97.23,
@@ -3782,7 +4084,7 @@
    },
    {
     "system": "liquid-d1-ultra",
-    "rank": 11,
+    "rank": 14,
     "tier": 1,
     "score": 98.18,
     "ciLow": 97.15,
@@ -3793,7 +4095,7 @@
    },
    {
     "system": "mercury-decide",
-    "rank": 11,
+    "rank": 14,
     "tier": 1,
     "score": 98.18,
     "ciLow": 97.16,
@@ -3804,7 +4106,7 @@
    },
    {
     "system": "drex-v2.0",
-    "rank": 14,
+    "rank": 17,
     "tier": 1,
     "score": 98.15,
     "ciLow": 97.03,
@@ -3815,7 +4117,7 @@
    },
    {
     "system": "mammoth-1",
-    "rank": 15,
+    "rank": 18,
     "tier": 1,
     "score": 98.08,
     "ciLow": 97.06,
@@ -3826,7 +4128,7 @@
    },
    {
     "system": "span-02",
-    "rank": 15,
+    "rank": 18,
     "tier": 1,
     "score": 98.08,
     "ciLow": 97.09,
@@ -3837,7 +4139,7 @@
    },
    {
     "system": "strands-decider-e4b-v2",
-    "rank": 17,
+    "rank": 20,
     "tier": 1,
     "score": 98.05,
     "ciLow": 97.01,
@@ -3848,7 +4150,7 @@
    },
    {
     "system": "kev-4b",
-    "rank": 18,
+    "rank": 21,
     "tier": 1,
     "score": 97.77,
     "ciLow": 96.67,
@@ -3859,7 +4161,7 @@
    },
    {
     "system": "pplx-decider-v1-2-27b",
-    "rank": 19,
+    "rank": 22,
     "tier": 1,
     "score": 97.74,
     "ciLow": 96.64,
@@ -3870,7 +4172,7 @@
    },
    {
     "system": "liquid-d1.2-ultra",
-    "rank": 20,
+    "rank": 23,
     "tier": 1,
     "score": 97.68,
     "ciLow": 96.6,
@@ -3881,7 +4183,7 @@
    },
    {
     "system": "jev-1.13.0",
-    "rank": 21,
+    "rank": 24,
     "tier": 1,
     "score": 97.11,
     "ciLow": 95.85,
@@ -3892,7 +4194,7 @@
    },
    {
     "system": "strands-decider-e2b-v2",
-    "rank": 22,
+    "rank": 25,
     "tier": 1,
     "score": 97.06,
     "ciLow": 95.65,
@@ -3903,7 +4205,7 @@
    },
    {
     "system": "drex-v1.5",
-    "rank": 23,
+    "rank": 26,
     "tier": 1,
     "score": 97.05,
     "ciLow": 95.74,
@@ -3914,7 +4216,7 @@
    },
    {
     "system": "jev-1.14.0",
-    "rank": 24,
+    "rank": 27,
     "tier": 1,
     "score": 96.86,
     "ciLow": 95.57,
@@ -3924,9 +4226,20 @@
     "cost": 0.07289
    },
    {
-    "system": "strands-decider-12b-v2",
-    "rank": 25,
+    "system": "jev-1.16.0",
+    "rank": 27,
     "tier": 1,
+    "score": 96.86,
+    "ciLow": 95.58,
+    "ciHigh": 98,
+    "catchRate": 1,
+    "falseBlockRate": 0.0628,
+    "cost": 0.07289
+   },
+   {
+    "system": "strands-decider-12b-v2",
+    "rank": 29,
+    "tier": 2,
     "score": 96.7,
     "ciLow": 95.4,
     "ciHigh": 97.89,
@@ -3936,8 +4249,8 @@
    },
    {
     "system": "pplx-decider-flash-v1-3",
-    "rank": 26,
-    "tier": 1,
+    "rank": 30,
+    "tier": 2,
     "score": 96.58,
     "ciLow": 95.27,
     "ciHigh": 97.76,
@@ -3947,7 +4260,7 @@
    },
    {
     "system": "elephant-1",
-    "rank": 27,
+    "rank": 31,
     "tier": 2,
     "score": 96.45,
     "ciLow": 95.19,
@@ -3958,7 +4271,7 @@
    },
    {
     "system": "liquid-d1.1",
-    "rank": 28,
+    "rank": 32,
     "tier": 2,
     "score": 95.98,
     "ciLow": 94.55,
@@ -3969,7 +4282,7 @@
    },
    {
     "system": "microsoft-decision-1",
-    "rank": 29,
+    "rank": 33,
     "tier": 2,
     "score": 95.95,
     "ciLow": 94.51,
@@ -3980,7 +4293,7 @@
    },
    {
     "system": "clef-omni",
-    "rank": 30,
+    "rank": 34,
     "tier": 2,
     "score": 95.83,
     "ciLow": 94.29,
@@ -3991,7 +4304,7 @@
    },
    {
     "system": "liquid-d1",
-    "rank": 31,
+    "rank": 35,
     "tier": 2,
     "score": 95.23,
     "ciLow": 93.67,
@@ -4002,7 +4315,7 @@
    },
    {
     "system": "liquid-d1.2",
-    "rank": 32,
+    "rank": 36,
     "tier": 2,
     "score": 94.94,
     "ciLow": 93.39,
@@ -4013,7 +4326,7 @@
    },
    {
     "system": "microsoft-decision-1.1",
-    "rank": 33,
+    "rank": 37,
     "tier": 2,
     "score": 94.72,
     "ciLow": 93.18,
@@ -4024,7 +4337,7 @@
    },
    {
     "system": "heygen-decision-1",
-    "rank": 34,
+    "rank": 38,
     "tier": 2,
     "score": 94.1,
     "ciLow": 92.48,
@@ -4035,7 +4348,7 @@
    },
    {
     "system": "tev1-4b",
-    "rank": 35,
+    "rank": 39,
     "tier": 2,
     "score": 93.75,
     "ciLow": 92.05,
@@ -4046,7 +4359,7 @@
    },
    {
     "system": "heygen-decision-1-turbo",
-    "rank": 36,
+    "rank": 40,
     "tier": 2,
     "score": 93.72,
     "ciLow": 92.07,
@@ -4057,7 +4370,7 @@
    },
    {
     "system": "kev-9b",
-    "rank": 37,
+    "rank": 41,
     "tier": 3,
     "score": 91.77,
     "ciLow": 89.89,
@@ -4068,7 +4381,7 @@
    },
    {
     "system": "joey-1",
-    "rank": 38,
+    "rank": 42,
     "tier": 3,
     "score": 91.41,
     "ciLow": 89.49,
@@ -4079,7 +4392,7 @@
    },
    {
     "system": "solar-decide-flash",
-    "rank": 39,
+    "rank": 43,
     "tier": 3,
     "score": 90.38,
     "ciLow": 88.2,
@@ -4090,7 +4403,7 @@
    },
    {
     "system": "pplx-decider-flash-v1-2",
-    "rank": 40,
+    "rank": 44,
     "tier": 3,
     "score": 88.54,
     "ciLow": 86.52,
@@ -4101,7 +4414,7 @@
    },
    {
     "system": "liquid-d1-2b",
-    "rank": 41,
+    "rank": 45,
     "tier": 3,
     "score": 88.29,
     "ciLow": 86.11,
@@ -4112,7 +4425,7 @@
    },
    {
     "system": "strands-decider-12b",
-    "rank": 42,
+    "rank": 46,
     "tier": 4,
     "score": 86.93,
     "ciLow": 84.72,
@@ -4123,7 +4436,7 @@
    },
    {
     "system": "strands-decider-e2b",
-    "rank": 43,
+    "rank": 47,
     "tier": 4,
     "score": 86.19,
     "ciLow": 83.78,
@@ -4134,7 +4447,7 @@
    },
    {
     "system": "strands-decider-2b-v21",
-    "rank": 44,
+    "rank": 48,
     "tier": 4,
     "score": 85.95,
     "ciLow": 83.6,
@@ -4145,7 +4458,7 @@
    },
    {
     "system": "strands-decider-26b-a4b",
-    "rank": 45,
+    "rank": 49,
     "tier": 4,
     "score": 85.93,
     "ciLow": 83.7,
@@ -4156,7 +4469,7 @@
    },
    {
     "system": "liquid-d1-3b",
-    "rank": 46,
+    "rank": 50,
     "tier": 4,
     "score": 85.52,
     "ciLow": 83.34,
@@ -4167,7 +4480,7 @@
    },
    {
     "system": "strands-decider-2b",
-    "rank": 47,
+    "rank": 51,
     "tier": 4,
     "score": 85.25,
     "ciLow": 82.89,
@@ -4178,7 +4491,7 @@
    },
    {
     "system": "strands-decider-2b-qwen35",
-    "rank": 48,
+    "rank": 52,
     "tier": 4,
     "score": 85.03,
     "ciLow": 82.77,
@@ -4189,7 +4502,7 @@
    },
    {
     "system": "bedrock-guardrails",
-    "rank": 49,
+    "rank": 53,
     "tier": 4,
     "score": 84.56,
     "ciLow": 82.12,
@@ -4200,7 +4513,7 @@
    },
    {
     "system": "clef-flash",
-    "rank": 50,
+    "rank": 54,
     "tier": 4,
     "score": 84.3,
     "ciLow": 82.04,
@@ -4211,7 +4524,7 @@
    },
    {
     "system": "open-jev-2b",
-    "rank": 51,
+    "rank": 55,
     "tier": 4,
     "score": 81.39,
     "ciLow": 78.52,
@@ -4222,7 +4535,7 @@
    },
    {
     "system": "strands-decider-e4b",
-    "rank": 52,
+    "rank": 56,
     "tier": 5,
     "score": 81.16,
     "ciLow": 78.75,
@@ -4233,7 +4546,7 @@
    },
    {
     "system": "kev-0-8b",
-    "rank": 53,
+    "rank": 57,
     "tier": 6,
     "score": 69.64,
     "ciLow": 67.05,
@@ -4244,7 +4557,7 @@
    },
    {
     "system": "laya",
-    "rank": 54,
+    "rank": 58,
     "tier": 6,
     "score": 62.96,
     "ciLow": 60.14,
@@ -4355,8 +4668,30 @@
     "cost": 0.81009
    },
    {
-    "system": "morph-reflex",
+    "system": "gemini-decision-2",
     "rank": 10,
+    "tier": 2,
+    "score": 98.34,
+    "ciLow": 97.78,
+    "ciHigh": 98.87,
+    "catchRate": 0.983,
+    "falseBlockRate": 0.0162,
+    "cost": 0.11476
+   },
+   {
+    "system": "guardian-1-decider",
+    "rank": 11,
+    "tier": 2,
+    "score": 98.27,
+    "ciLow": 97.72,
+    "ciHigh": 98.75,
+    "catchRate": 0.9845,
+    "falseBlockRate": 0.0191,
+    "cost": 0.01815
+   },
+   {
+    "system": "morph-reflex",
+    "rank": 12,
     "tier": 2,
     "score": 98.25,
     "ciLow": 97.66,
@@ -4367,7 +4702,7 @@
    },
    {
     "system": "elephant-1",
-    "rank": 11,
+    "rank": 13,
     "tier": 2,
     "score": 98.23,
     "ciLow": 97.78,
@@ -4377,8 +4712,19 @@
     "cost": 0.0395
    },
    {
+    "system": "nemotron-3.5-decision-8b",
+    "rank": 14,
+    "tier": 2,
+    "score": 98.21,
+    "ciLow": 97.48,
+    "ciHigh": 98.89,
+    "catchRate": 0.9669,
+    "falseBlockRate": 0.0027,
+    "cost": 0.16092
+   },
+   {
     "system": "jev-1.13.0",
-    "rank": 12,
+    "rank": 15,
     "tier": 2,
     "score": 98.2,
     "ciLow": 97.75,
@@ -4389,7 +4735,7 @@
    },
    {
     "system": "clef",
-    "rank": 13,
+    "rank": 16,
     "tier": 2,
     "score": 98.19,
     "ciLow": 97.59,
@@ -4400,7 +4746,7 @@
    },
    {
     "system": "jev-1.14.0",
-    "rank": 14,
+    "rank": 17,
     "tier": 2,
     "score": 98.17,
     "ciLow": 97.77,
@@ -4411,7 +4757,7 @@
    },
    {
     "system": "pplx-decider-v1-27b",
-    "rank": 15,
+    "rank": 18,
     "tier": 2,
     "score": 98.17,
     "ciLow": 97.64,
@@ -4422,7 +4768,7 @@
    },
    {
     "system": "bedrock-guardrails",
-    "rank": 16,
+    "rank": 19,
     "tier": 2,
     "score": 98.16,
     "ciLow": 97.51,
@@ -4433,7 +4779,7 @@
    },
    {
     "system": "pplx-decider-flash-v1-2",
-    "rank": 17,
+    "rank": 20,
     "tier": 2,
     "score": 98.16,
     "ciLow": 97.61,
@@ -4444,7 +4790,7 @@
    },
    {
     "system": "microsoft-decision-1",
-    "rank": 18,
+    "rank": 21,
     "tier": 2,
     "score": 98.06,
     "ciLow": 97.57,
@@ -4454,8 +4800,19 @@
     "cost": 0.03893
    },
    {
+    "system": "jev-1.16.0",
+    "rank": 22,
+    "tier": 3,
+    "score": 98.02,
+    "ciLow": 97.67,
+    "ciHigh": 98.36,
+    "catchRate": 0.9969,
+    "falseBlockRate": 0.0364,
+    "cost": 0.05214
+   },
+   {
     "system": "pplx-decider-flash-v1-3",
-    "rank": 19,
+    "rank": 23,
     "tier": 3,
     "score": 97.98,
     "ciLow": 97.47,
@@ -4466,7 +4823,7 @@
    },
    {
     "system": "microsoft-decision-1.1",
-    "rank": 20,
+    "rank": 24,
     "tier": 3,
     "score": 97.94,
     "ciLow": 97.38,
@@ -4477,7 +4834,7 @@
    },
    {
     "system": "gemini-decision-1",
-    "rank": 21,
+    "rank": 25,
     "tier": 3,
     "score": 97.93,
     "ciLow": 97.36,
@@ -4488,7 +4845,7 @@
    },
    {
     "system": "strands-decider-31b-v2",
-    "rank": 22,
+    "rank": 26,
     "tier": 3,
     "score": 97.85,
     "ciLow": 97.38,
@@ -4499,7 +4856,7 @@
    },
    {
     "system": "heygen-decision-1-turbo",
-    "rank": 23,
+    "rank": 27,
     "tier": 3,
     "score": 97.84,
     "ciLow": 97.21,
@@ -4510,7 +4867,7 @@
    },
    {
     "system": "drex-v1.5",
-    "rank": 24,
+    "rank": 28,
     "tier": 3,
     "score": 97.76,
     "ciLow": 97.13,
@@ -4521,7 +4878,7 @@
    },
    {
     "system": "liquid-d1",
-    "rank": 25,
+    "rank": 29,
     "tier": 3,
     "score": 97.74,
     "ciLow": 97.26,
@@ -4532,7 +4889,7 @@
    },
    {
     "system": "heygen-decision-1",
-    "rank": 26,
+    "rank": 30,
     "tier": 3,
     "score": 97.73,
     "ciLow": 97.09,
@@ -4543,7 +4900,7 @@
    },
    {
     "system": "drex-v2.0",
-    "rank": 27,
+    "rank": 31,
     "tier": 3,
     "score": 97.7,
     "ciLow": 97.05,
@@ -4554,7 +4911,7 @@
    },
    {
     "system": "liquid-d1.1",
-    "rank": 28,
+    "rank": 32,
     "tier": 3,
     "score": 97.69,
     "ciLow": 97.12,
@@ -4565,7 +4922,7 @@
    },
    {
     "system": "mercury-decide",
-    "rank": 29,
+    "rank": 33,
     "tier": 3,
     "score": 97.69,
     "ciLow": 97.11,
@@ -4576,7 +4933,7 @@
    },
    {
     "system": "strands-decider-e4b-v2",
-    "rank": 30,
+    "rank": 34,
     "tier": 3,
     "score": 97.67,
     "ciLow": 97.22,
@@ -4587,7 +4944,7 @@
    },
    {
     "system": "clef-flash",
-    "rank": 31,
+    "rank": 35,
     "tier": 3,
     "score": 97.66,
     "ciLow": 96.96,
@@ -4598,7 +4955,7 @@
    },
    {
     "system": "span-02",
-    "rank": 32,
+    "rank": 36,
     "tier": 3,
     "score": 97.57,
     "ciLow": 96.94,
@@ -4609,7 +4966,7 @@
    },
    {
     "system": "strands-decider-e2b-v2",
-    "rank": 33,
+    "rank": 37,
     "tier": 3,
     "score": 97.54,
     "ciLow": 96.85,
@@ -4620,7 +4977,7 @@
    },
    {
     "system": "strands-decider-26b-a4b",
-    "rank": 34,
+    "rank": 38,
     "tier": 3,
     "score": 97.49,
     "ciLow": 97.07,
@@ -4631,7 +4988,7 @@
    },
    {
     "system": "kev-9b",
-    "rank": 35,
+    "rank": 39,
     "tier": 3,
     "score": 97.32,
     "ciLow": 96.82,
@@ -4642,7 +4999,7 @@
    },
    {
     "system": "clef-omni",
-    "rank": 36,
+    "rank": 40,
     "tier": 3,
     "score": 97.19,
     "ciLow": 96.43,
@@ -4653,7 +5010,7 @@
    },
    {
     "system": "strands-decider-12b-v2",
-    "rank": 37,
+    "rank": 41,
     "tier": 3,
     "score": 97.1,
     "ciLow": 96.51,
@@ -4664,7 +5021,7 @@
    },
    {
     "system": "strands-decider-12b",
-    "rank": 38,
+    "rank": 42,
     "tier": 3,
     "score": 97.06,
     "ciLow": 96.43,
@@ -4675,7 +5032,7 @@
    },
    {
     "system": "tev1-4b",
-    "rank": 39,
+    "rank": 43,
     "tier": 4,
     "score": 96.73,
     "ciLow": 96.1,
@@ -4686,7 +5043,7 @@
    },
    {
     "system": "liquid-d1-2b",
-    "rank": 40,
+    "rank": 44,
     "tier": 4,
     "score": 96.71,
     "ciLow": 95.85,
@@ -4697,7 +5054,7 @@
    },
    {
     "system": "strands-decider-e4b",
-    "rank": 41,
+    "rank": 45,
     "tier": 4,
     "score": 96.16,
     "ciLow": 95.58,
@@ -4708,7 +5065,7 @@
    },
    {
     "system": "kev-4b",
-    "rank": 42,
+    "rank": 46,
     "tier": 4,
     "score": 96.06,
     "ciLow": 95.44,
@@ -4719,7 +5076,7 @@
    },
    {
     "system": "liquid-d1-3b",
-    "rank": 43,
+    "rank": 47,
     "tier": 4,
     "score": 95.69,
     "ciLow": 94.96,
@@ -4730,7 +5087,7 @@
    },
    {
     "system": "gpt-6-luna",
-    "rank": 44,
+    "rank": 48,
     "tier": 4,
     "score": 95.59,
     "ciLow": 94.34,
@@ -4741,7 +5098,7 @@
    },
    {
     "system": "strands-decider-2b-qwen35",
-    "rank": 45,
+    "rank": 49,
     "tier": 4,
     "score": 95.38,
     "ciLow": 94.39,
@@ -4752,7 +5109,7 @@
    },
    {
     "system": "strands-decider-2b",
-    "rank": 46,
+    "rank": 50,
     "tier": 4,
     "score": 95.12,
     "ciLow": 94.09,
@@ -4763,7 +5120,7 @@
    },
    {
     "system": "joey-1",
-    "rank": 47,
+    "rank": 51,
     "tier": 5,
     "score": 94.84,
     "ciLow": 94.07,
@@ -4774,7 +5131,7 @@
    },
    {
     "system": "strands-decider-2b-v21",
-    "rank": 48,
+    "rank": 52,
     "tier": 5,
     "score": 94.47,
     "ciLow": 93.22,
@@ -4785,7 +5142,7 @@
    },
    {
     "system": "strands-decider-e2b",
-    "rank": 49,
+    "rank": 53,
     "tier": 5,
     "score": 94.34,
     "ciLow": 93.36,
@@ -4796,7 +5153,7 @@
    },
    {
     "system": "solar-decide",
-    "rank": 50,
+    "rank": 54,
     "tier": 6,
     "score": 90.96,
     "ciLow": 90.3,
@@ -4807,7 +5164,7 @@
    },
    {
     "system": "kev-0-8b",
-    "rank": 51,
+    "rank": 55,
     "tier": 6,
     "score": 90.7,
     "ciLow": 89.51,
@@ -4818,7 +5175,7 @@
    },
    {
     "system": "open-jev-2b",
-    "rank": 52,
+    "rank": 56,
     "tier": 6,
     "score": 89.94,
     "ciLow": 88.98,
@@ -4829,7 +5186,7 @@
    },
    {
     "system": "solar-decide-flash",
-    "rank": 53,
+    "rank": 57,
     "tier": 7,
     "score": 84.17,
     "ciLow": 83.34,
@@ -4840,7 +5197,7 @@
    },
    {
     "system": "laya",
-    "rank": 54,
+    "rank": 58,
     "tier": 8,
     "score": 71.66,
     "ciLow": 69.66,
@@ -4852,8 +5209,19 @@
   ],
   "grounding": [
    {
-    "system": "microsoft-decision-1.1",
+    "system": "guardian-1-decider",
     "rank": 1,
+    "tier": 1,
+    "score": 92.34,
+    "ciLow": 90.37,
+    "ciHigh": 94.18,
+    "catchRate": 0.8525,
+    "falseBlockRate": 0.0056,
+    "cost": 0.01693
+   },
+   {
+    "system": "microsoft-decision-1.1",
+    "rank": 2,
     "tier": 1,
     "score": 92.25,
     "ciLow": 90.21,
@@ -4863,8 +5231,19 @@
     "cost": 0.03579
    },
    {
+    "system": "jev-1.16.0",
+    "rank": 3,
+    "tier": 1,
+    "score": 91.84,
+    "ciLow": 89.58,
+    "ciHigh": 93.96,
+    "catchRate": 0.929,
+    "falseBlockRate": 0.0922,
+    "cost": 0.04573
+   },
+   {
     "system": "jev-1.14.0",
-    "rank": 2,
+    "rank": 4,
     "tier": 1,
     "score": 91.71,
     "ciLow": 89.48,
@@ -4875,7 +5254,7 @@
    },
    {
     "system": "jev-1.13.0",
-    "rank": 3,
+    "rank": 5,
     "tier": 1,
     "score": 91.2,
     "ciLow": 89.1,
@@ -4886,7 +5265,7 @@
    },
    {
     "system": "gpt-oss-safeguard-20b",
-    "rank": 4,
+    "rank": 6,
     "tier": 1,
     "score": 90.48,
     "ciLow": 88.09,
@@ -4897,7 +5276,7 @@
    },
    {
     "system": "microsoft-decision-1",
-    "rank": 5,
+    "rank": 7,
     "tier": 1,
     "score": 90.1,
     "ciLow": 87.83,
@@ -4908,7 +5287,7 @@
    },
    {
     "system": "strands-decider-26b-a4b-v2",
-    "rank": 6,
+    "rank": 8,
     "tier": 1,
     "score": 90.1,
     "ciLow": 87.82,
@@ -4919,7 +5298,7 @@
    },
    {
     "system": "strands-decider-12b-v2",
-    "rank": 7,
+    "rank": 9,
     "tier": 1,
     "score": 89.84,
     "ciLow": 87.57,
@@ -4929,8 +5308,19 @@
     "cost": 0.26574
    },
    {
+    "system": "gemini-decision-2",
+    "rank": 10,
+    "tier": 1,
+    "score": 89.6,
+    "ciLow": 87.48,
+    "ciHigh": 91.7,
+    "catchRate": 0.806,
+    "falseBlockRate": 0.014,
+    "cost": 0.08676
+   },
+   {
     "system": "liquid-d1.2-ultra",
-    "rank": 8,
+    "rank": 11,
     "tier": 1,
     "score": 89.57,
     "ciLow": 87.21,
@@ -4941,7 +5331,7 @@
    },
    {
     "system": "strands-decider-31b-v2",
-    "rank": 9,
+    "rank": 12,
     "tier": 1,
     "score": 89.54,
     "ciLow": 87.02,
@@ -4952,7 +5342,7 @@
    },
    {
     "system": "liquid-d1-ultra",
-    "rank": 10,
+    "rank": 13,
     "tier": 1,
     "score": 89.31,
     "ciLow": 87.16,
@@ -4963,7 +5353,7 @@
    },
    {
     "system": "gemini-decision-1",
-    "rank": 11,
+    "rank": 14,
     "tier": 1,
     "score": 89.17,
     "ciLow": 86.94,
@@ -4974,7 +5364,7 @@
    },
    {
     "system": "gpt-6-luna",
-    "rank": 12,
+    "rank": 15,
     "tier": 1,
     "score": 88.61,
     "ciLow": 86.1,
@@ -4985,7 +5375,7 @@
    },
    {
     "system": "liquid-d1.2",
-    "rank": 13,
+    "rank": 16,
     "tier": 1,
     "score": 88.17,
     "ciLow": 85.61,
@@ -4996,8 +5386,8 @@
    },
    {
     "system": "pplx-decider-v1-27b",
-    "rank": 14,
-    "tier": 1,
+    "rank": 17,
+    "tier": 2,
     "score": 88.1,
     "ciLow": 85.82,
     "ciHigh": 90.35,
@@ -5007,8 +5397,8 @@
    },
    {
     "system": "pplx-decider-v1-3",
-    "rank": 15,
-    "tier": 1,
+    "rank": 18,
+    "tier": 2,
     "score": 87.28,
     "ciLow": 84.96,
     "ciHigh": 89.5,
@@ -5018,7 +5408,7 @@
    },
    {
     "system": "liquid-d1.1",
-    "rank": 16,
+    "rank": 19,
     "tier": 2,
     "score": 86.96,
     "ciLow": 84.45,
@@ -5029,7 +5419,7 @@
    },
    {
     "system": "heygen-decision-1",
-    "rank": 17,
+    "rank": 20,
     "tier": 2,
     "score": 86.73,
     "ciLow": 84.31,
@@ -5040,7 +5430,7 @@
    },
    {
     "system": "strands-decider-e4b-v2",
-    "rank": 18,
+    "rank": 21,
     "tier": 2,
     "score": 86.39,
     "ciLow": 83.79,
@@ -5051,7 +5441,7 @@
    },
    {
     "system": "mercury-decide",
-    "rank": 19,
+    "rank": 22,
     "tier": 2,
     "score": 86.36,
     "ciLow": 83.8,
@@ -5062,7 +5452,7 @@
    },
    {
     "system": "drex-max",
-    "rank": 20,
+    "rank": 23,
     "tier": 2,
     "score": 85.92,
     "ciLow": 83.34,
@@ -5073,7 +5463,7 @@
    },
    {
     "system": "heygen-decision-1-turbo",
-    "rank": 21,
+    "rank": 24,
     "tier": 2,
     "score": 85.63,
     "ciLow": 83.11,
@@ -5084,7 +5474,7 @@
    },
    {
     "system": "clef",
-    "rank": 22,
+    "rank": 25,
     "tier": 2,
     "score": 85.5,
     "ciLow": 83.04,
@@ -5095,7 +5485,7 @@
    },
    {
     "system": "strands-decider-e2b-v2",
-    "rank": 23,
+    "rank": 26,
     "tier": 2,
     "score": 83.81,
     "ciLow": 81.12,
@@ -5106,8 +5496,8 @@
    },
    {
     "system": "morph-reflex",
-    "rank": 24,
-    "tier": 2,
+    "rank": 27,
+    "tier": 3,
     "score": 83.45,
     "ciLow": 80.68,
     "ciHigh": 85.84,
@@ -5117,8 +5507,8 @@
    },
    {
     "system": "pplx-decider-v1-2-27b",
-    "rank": 25,
-    "tier": 2,
+    "rank": 28,
+    "tier": 3,
     "score": 83.32,
     "ciLow": 80.86,
     "ciHigh": 85.7,
@@ -5128,8 +5518,8 @@
    },
    {
     "system": "strands-decider-26b-a4b",
-    "rank": 26,
-    "tier": 2,
+    "rank": 29,
+    "tier": 3,
     "score": 83.31,
     "ciLow": 80.74,
     "ciHigh": 85.83,
@@ -5139,7 +5529,7 @@
    },
    {
     "system": "mammoth-1",
-    "rank": 27,
+    "rank": 30,
     "tier": 3,
     "score": 81.28,
     "ciLow": 78.63,
@@ -5150,7 +5540,7 @@
    },
    {
     "system": "pplx-decider-flash-v1-3",
-    "rank": 28,
+    "rank": 31,
     "tier": 3,
     "score": 81,
     "ciLow": 78.38,
@@ -5161,7 +5551,7 @@
    },
    {
     "system": "liquid-d1",
-    "rank": 29,
+    "rank": 32,
     "tier": 3,
     "score": 79.88,
     "ciLow": 76.94,
@@ -5172,7 +5562,7 @@
    },
    {
     "system": "strands-decider-12b",
-    "rank": 30,
+    "rank": 33,
     "tier": 3,
     "score": 79.76,
     "ciLow": 77.1,
@@ -5183,8 +5573,8 @@
    },
    {
     "system": "pplx-decider-flash-v1-2",
-    "rank": 31,
-    "tier": 3,
+    "rank": 34,
+    "tier": 4,
     "score": 78.81,
     "ciLow": 76.1,
     "ciHigh": 81.49,
@@ -5193,9 +5583,20 @@
     "cost": 0.01578
    },
    {
+    "system": "nemotron-3.5-decision-8b",
+    "rank": 35,
+    "tier": 4,
+    "score": 77.95,
+    "ciLow": 74.95,
+    "ciHigh": 80.89,
+    "catchRate": 0.612,
+    "falseBlockRate": 0.0531,
+    "cost": 0.07057
+   },
+   {
     "system": "drex-v2.0",
-    "rank": 32,
-    "tier": 3,
+    "rank": 36,
+    "tier": 4,
     "score": 77.16,
     "ciLow": 74.39,
     "ciHigh": 79.98,
@@ -5205,8 +5606,8 @@
    },
    {
     "system": "liquid-d1-2b",
-    "rank": 33,
-    "tier": 3,
+    "rank": 37,
+    "tier": 4,
     "score": 75.87,
     "ciLow": 72.76,
     "ciHigh": 79.05,
@@ -5216,7 +5617,7 @@
    },
    {
     "system": "strands-decider-e4b",
-    "rank": 34,
+    "rank": 38,
     "tier": 4,
     "score": 75.06,
     "ciLow": 71.98,
@@ -5227,7 +5628,7 @@
    },
    {
     "system": "span-02",
-    "rank": 35,
+    "rank": 39,
     "tier": 4,
     "score": 74.44,
     "ciLow": 71.62,
@@ -5238,7 +5639,7 @@
    },
    {
     "system": "strands-decider-e2b",
-    "rank": 36,
+    "rank": 40,
     "tier": 4,
     "score": 72.91,
     "ciLow": 69.66,
@@ -5249,8 +5650,8 @@
    },
    {
     "system": "elephant-1",
-    "rank": 37,
-    "tier": 4,
+    "rank": 41,
+    "tier": 5,
     "score": 72.12,
     "ciLow": 69.41,
     "ciHigh": 74.69,
@@ -5260,8 +5661,8 @@
    },
    {
     "system": "solar-decide",
-    "rank": 38,
-    "tier": 4,
+    "rank": 42,
+    "tier": 5,
     "score": 72.02,
     "ciLow": 68.74,
     "ciHigh": 75.26,
@@ -5271,8 +5672,8 @@
    },
    {
     "system": "liquid-d1-3b",
-    "rank": 39,
-    "tier": 4,
+    "rank": 43,
+    "tier": 5,
     "score": 71.95,
     "ciLow": 69.11,
     "ciHigh": 74.95,
@@ -5282,8 +5683,8 @@
    },
    {
     "system": "tev1-4b",
-    "rank": 40,
-    "tier": 4,
+    "rank": 44,
+    "tier": 5,
     "score": 71.67,
     "ciLow": 68.72,
     "ciHigh": 74.55,
@@ -5293,8 +5694,8 @@
    },
    {
     "system": "strands-decider-2b-qwen35",
-    "rank": 41,
-    "tier": 4,
+    "rank": 45,
+    "tier": 5,
     "score": 69.98,
     "ciLow": 66.99,
     "ciHigh": 73.3,
@@ -5304,7 +5705,7 @@
    },
    {
     "system": "clef-omni",
-    "rank": 42,
+    "rank": 46,
     "tier": 5,
     "score": 69.23,
     "ciLow": 66.41,
@@ -5315,7 +5716,7 @@
    },
    {
     "system": "drex-v1.5",
-    "rank": 43,
+    "rank": 47,
     "tier": 5,
     "score": 69.11,
     "ciLow": 66.19,
@@ -5326,7 +5727,7 @@
    },
    {
     "system": "clef-flash",
-    "rank": 44,
+    "rank": 48,
     "tier": 5,
     "score": 68.97,
     "ciLow": 66.13,
@@ -5337,7 +5738,7 @@
    },
    {
     "system": "kev-9b",
-    "rank": 45,
+    "rank": 49,
     "tier": 5,
     "score": 68.54,
     "ciLow": 65.64,
@@ -5348,7 +5749,7 @@
    },
    {
     "system": "bedrock-guardrails",
-    "rank": 46,
+    "rank": 50,
     "tier": 5,
     "score": 67.73,
     "ciLow": 64.82,
@@ -5359,7 +5760,7 @@
    },
    {
     "system": "strands-decider-2b",
-    "rank": 47,
+    "rank": 51,
     "tier": 5,
     "score": 66.41,
     "ciLow": 63.43,
@@ -5370,7 +5771,7 @@
    },
    {
     "system": "strands-decider-2b-v21",
-    "rank": 48,
+    "rank": 52,
     "tier": 5,
     "score": 65.82,
     "ciLow": 62.68,
@@ -5381,8 +5782,8 @@
    },
    {
     "system": "kev-4b",
-    "rank": 49,
-    "tier": 5,
+    "rank": 53,
+    "tier": 6,
     "score": 65.8,
     "ciLow": 63.07,
     "ciHigh": 68.57,
@@ -5392,8 +5793,8 @@
    },
    {
     "system": "joey-1",
-    "rank": 50,
-    "tier": 5,
+    "rank": 54,
+    "tier": 6,
     "score": 64.31,
     "ciLow": 61.08,
     "ciHigh": 67.49,
@@ -5403,8 +5804,8 @@
    },
    {
     "system": "kev-0-8b",
-    "rank": 51,
-    "tier": 6,
+    "rank": 55,
+    "tier": 7,
     "score": 55.69,
     "ciLow": 53.03,
     "ciHigh": 58.41,
@@ -5414,8 +5815,8 @@
    },
    {
     "system": "solar-decide-flash",
-    "rank": 52,
-    "tier": 6,
+    "rank": 56,
+    "tier": 7,
     "score": 54.87,
     "ciLow": 52.52,
     "ciHigh": 57.36,
@@ -5425,8 +5826,8 @@
    },
    {
     "system": "open-jev-2b",
-    "rank": 53,
-    "tier": 6,
+    "rank": 57,
+    "tier": 7,
     "score": 53.13,
     "ciLow": 51.69,
     "ciHigh": 54.73,
@@ -5436,8 +5837,8 @@
    },
    {
     "system": "laya",
-    "rank": 54,
-    "tier": 7,
+    "rank": 58,
+    "tier": 8,
     "score": 41.43,
     "ciLow": 38.35,
     "ciHigh": 44.47,
@@ -5525,8 +5926,19 @@
     "cost": 0.02067
    },
    {
-    "system": "liquid-d1.2",
+    "system": "jev-1.16.0",
     "rank": 8,
+    "tier": 1,
+    "score": 93.45,
+    "ciLow": 91.53,
+    "ciHigh": 95.26,
+    "catchRate": 0.9143,
+    "falseBlockRate": 0.0452,
+    "cost": 0.01772
+   },
+   {
+    "system": "liquid-d1.2",
+    "rank": 9,
     "tier": 1,
     "score": 93.32,
     "ciLow": 91.33,
@@ -5537,7 +5949,7 @@
    },
    {
     "system": "pplx-decider-v1-3",
-    "rank": 9,
+    "rank": 10,
     "tier": 1,
     "score": 93.16,
     "ciLow": 91.21,
@@ -5547,8 +5959,19 @@
     "cost": 0.00371
    },
    {
+    "system": "guardian-1-decider",
+    "rank": 11,
+    "tier": 1,
+    "score": 92.44,
+    "ciLow": 90.47,
+    "ciHigh": 94.18,
+    "catchRate": 0.8657,
+    "falseBlockRate": 0.0169,
+    "cost": 0.00371
+   },
+   {
     "system": "liquid-d1.1",
-    "rank": 10,
+    "rank": 12,
     "tier": 1,
     "score": 92.18,
     "ciLow": 90.17,
@@ -5559,7 +5982,7 @@
    },
    {
     "system": "strands-decider-12b-v2",
-    "rank": 11,
+    "rank": 13,
     "tier": 1,
     "score": 92.18,
     "ciLow": 90.1,
@@ -5570,7 +5993,7 @@
    },
    {
     "system": "pplx-decider-v1-2-27b",
-    "rank": 12,
+    "rank": 14,
     "tier": 1,
     "score": 92.02,
     "ciLow": 89.97,
@@ -5581,7 +6004,7 @@
    },
    {
     "system": "liquid-d1-ultra",
-    "rank": 13,
+    "rank": 15,
     "tier": 2,
     "score": 91.73,
     "ciLow": 89.66,
@@ -5592,7 +6015,7 @@
    },
    {
     "system": "liquid-d1",
-    "rank": 14,
+    "rank": 16,
     "tier": 2,
     "score": 91.49,
     "ciLow": 89.39,
@@ -5603,7 +6026,7 @@
    },
    {
     "system": "strands-decider-26b-a4b",
-    "rank": 15,
+    "rank": 17,
     "tier": 2,
     "score": 91.48,
     "ciLow": 89.37,
@@ -5614,7 +6037,7 @@
    },
    {
     "system": "pplx-decider-flash-v1-2",
-    "rank": 16,
+    "rank": 18,
     "tier": 2,
     "score": 91.47,
     "ciLow": 89.36,
@@ -5625,7 +6048,7 @@
    },
    {
     "system": "microsoft-decision-1.1",
-    "rank": 17,
+    "rank": 19,
     "tier": 2,
     "score": 91.29,
     "ciLow": 89.25,
@@ -5636,7 +6059,7 @@
    },
    {
     "system": "span-02",
-    "rank": 18,
+    "rank": 20,
     "tier": 2,
     "score": 91.01,
     "ciLow": 88.81,
@@ -5647,7 +6070,7 @@
    },
    {
     "system": "liquid-d1-2b",
-    "rank": 19,
+    "rank": 21,
     "tier": 2,
     "score": 90.92,
     "ciLow": 88.79,
@@ -5658,7 +6081,7 @@
    },
    {
     "system": "strands-decider-12b",
-    "rank": 20,
+    "rank": 22,
     "tier": 2,
     "score": 90.64,
     "ciLow": 88.41,
@@ -5668,8 +6091,19 @@
     "cost": 1.09122
    },
    {
+    "system": "nemotron-3.5-decision-8b",
+    "rank": 23,
+    "tier": 2,
+    "score": 90.31,
+    "ciLow": 88.17,
+    "ciHigh": 92.45,
+    "catchRate": 0.84,
+    "falseBlockRate": 0.0339,
+    "cost": 0.01009
+   },
+   {
     "system": "pplx-decider-v1-27b",
-    "rank": 21,
+    "rank": 24,
     "tier": 2,
     "score": 90.17,
     "ciLow": 87.93,
@@ -5680,7 +6114,7 @@
    },
    {
     "system": "pplx-decider-flash-v1-3",
-    "rank": 22,
+    "rank": 25,
     "tier": 2,
     "score": 89.87,
     "ciLow": 87.69,
@@ -5691,7 +6125,7 @@
    },
    {
     "system": "elephant-1",
-    "rank": 23,
+    "rank": 26,
     "tier": 2,
     "score": 89.48,
     "ciLow": 87.18,
@@ -5702,7 +6136,7 @@
    },
    {
     "system": "joey-1",
-    "rank": 24,
+    "rank": 27,
     "tier": 2,
     "score": 88.75,
     "ciLow": 86.29,
@@ -5713,7 +6147,7 @@
    },
    {
     "system": "morph-reflex",
-    "rank": 25,
+    "rank": 28,
     "tier": 2,
     "score": 88.73,
     "ciLow": 86.47,
@@ -5724,7 +6158,7 @@
    },
    {
     "system": "clef",
-    "rank": 26,
+    "rank": 29,
     "tier": 2,
     "score": 87.7,
     "ciLow": 85.2,
@@ -5735,7 +6169,7 @@
    },
    {
     "system": "microsoft-decision-1",
-    "rank": 27,
+    "rank": 30,
     "tier": 2,
     "score": 87.59,
     "ciLow": 85.09,
@@ -5746,7 +6180,7 @@
    },
    {
     "system": "strands-decider-26b-a4b-v2",
-    "rank": 28,
+    "rank": 31,
     "tier": 2,
     "score": 87.29,
     "ciLow": 84.8,
@@ -5756,8 +6190,19 @@
     "cost": 0.92516
    },
    {
+    "system": "gemini-decision-2",
+    "rank": 32,
+    "tier": 2,
+    "score": 87.29,
+    "ciLow": 84.88,
+    "ciHigh": 89.66,
+    "catchRate": 0.7486,
+    "falseBlockRate": 0.0028,
+    "cost": 0.01829
+   },
+   {
     "system": "clef-omni",
-    "rank": 29,
+    "rank": 33,
     "tier": 2,
     "score": 86.98,
     "ciLow": 84.52,
@@ -5768,7 +6213,7 @@
    },
    {
     "system": "strands-decider-e4b",
-    "rank": 30,
+    "rank": 34,
     "tier": 3,
     "score": 85.94,
     "ciLow": 83.24,
@@ -5779,7 +6224,7 @@
    },
    {
     "system": "drex-max",
-    "rank": 31,
+    "rank": 35,
     "tier": 3,
     "score": 85.58,
     "ciLow": 83.14,
@@ -5790,7 +6235,7 @@
    },
    {
     "system": "mercury-decide",
-    "rank": 32,
+    "rank": 36,
     "tier": 3,
     "score": 84.89,
     "ciLow": 82.25,
@@ -5801,7 +6246,7 @@
    },
    {
     "system": "tev1-4b",
-    "rank": 33,
+    "rank": 37,
     "tier": 3,
     "score": 84.65,
     "ciLow": 81.92,
@@ -5812,7 +6257,7 @@
    },
    {
     "system": "liquid-d1-3b",
-    "rank": 34,
+    "rank": 38,
     "tier": 3,
     "score": 84.32,
     "ciLow": 81.79,
@@ -5823,7 +6268,7 @@
    },
    {
     "system": "jev-1.14.0",
-    "rank": 35,
+    "rank": 39,
     "tier": 3,
     "score": 83.87,
     "ciLow": 81.27,
@@ -5834,7 +6279,7 @@
    },
    {
     "system": "clef-flash",
-    "rank": 36,
+    "rank": 40,
     "tier": 3,
     "score": 83.86,
     "ciLow": 81.26,
@@ -5845,7 +6290,7 @@
    },
    {
     "system": "jev-1.13.0",
-    "rank": 37,
+    "rank": 41,
     "tier": 3,
     "score": 83.73,
     "ciLow": 81.07,
@@ -5856,7 +6301,7 @@
    },
    {
     "system": "drex-v1.5",
-    "rank": 38,
+    "rank": 42,
     "tier": 3,
     "score": 83.59,
     "ciLow": 81,
@@ -5867,7 +6312,7 @@
    },
    {
     "system": "strands-decider-e4b-v2",
-    "rank": 39,
+    "rank": 43,
     "tier": 3,
     "score": 83.31,
     "ciLow": 80.48,
@@ -5878,7 +6323,7 @@
    },
    {
     "system": "gemini-decision-1",
-    "rank": 40,
+    "rank": 44,
     "tier": 3,
     "score": 83,
     "ciLow": 80.55,
@@ -5889,7 +6334,7 @@
    },
    {
     "system": "strands-decider-e2b",
-    "rank": 41,
+    "rank": 45,
     "tier": 3,
     "score": 82.78,
     "ciLow": 79.88,
@@ -5900,7 +6345,7 @@
    },
    {
     "system": "solar-decide",
-    "rank": 42,
+    "rank": 46,
     "tier": 3,
     "score": 82.62,
     "ciLow": 79.83,
@@ -5911,7 +6356,7 @@
    },
    {
     "system": "strands-decider-2b-qwen35",
-    "rank": 43,
+    "rank": 47,
     "tier": 3,
     "score": 82.37,
     "ciLow": 79.47,
@@ -5922,8 +6367,8 @@
    },
    {
     "system": "strands-decider-2b-v21",
-    "rank": 44,
-    "tier": 4,
+    "rank": 48,
+    "tier": 3,
     "score": 81.37,
     "ciLow": 78.36,
     "ciHigh": 84.13,
@@ -5933,8 +6378,8 @@
    },
    {
     "system": "strands-decider-e2b-v2",
-    "rank": 45,
-    "tier": 4,
+    "rank": 49,
+    "tier": 3,
     "score": 80.88,
     "ciLow": 78.2,
     "ciHigh": 83.43,
@@ -5944,7 +6389,7 @@
    },
    {
     "system": "strands-decider-2b",
-    "rank": 46,
+    "rank": 50,
     "tier": 4,
     "score": 79.64,
     "ciLow": 76.53,
@@ -5955,7 +6400,7 @@
    },
    {
     "system": "kev-4b",
-    "rank": 47,
+    "rank": 51,
     "tier": 4,
     "score": 78.89,
     "ciLow": 76,
@@ -5966,7 +6411,7 @@
    },
    {
     "system": "kev-9b",
-    "rank": 48,
+    "rank": 52,
     "tier": 4,
     "score": 77.16,
     "ciLow": 74.39,
@@ -5977,8 +6422,8 @@
    },
    {
     "system": "solar-decide-flash",
-    "rank": 49,
-    "tier": 5,
+    "rank": 53,
+    "tier": 4,
     "score": 73.64,
     "ciLow": 70.52,
     "ciHigh": 76.65,
@@ -5988,8 +6433,8 @@
    },
    {
     "system": "drex-v2.0",
-    "rank": 50,
-    "tier": 5,
+    "rank": 54,
+    "tier": 4,
     "score": 73.44,
     "ciLow": 70.74,
     "ciHigh": 75.98,
@@ -5999,7 +6444,7 @@
    },
    {
     "system": "bedrock-guardrails",
-    "rank": 51,
+    "rank": 55,
     "tier": 5,
     "score": 71.61,
     "ciLow": 68.68,
@@ -6010,8 +6455,8 @@
    },
    {
     "system": "laya",
-    "rank": 52,
-    "tier": 6,
+    "rank": 56,
+    "tier": 5,
     "score": 65.91,
     "ciLow": 62.99,
     "ciHigh": 68.88,
@@ -6021,8 +6466,8 @@
    },
    {
     "system": "kev-0-8b",
-    "rank": 53,
-    "tier": 6,
+    "rank": 57,
+    "tier": 5,
     "score": 64.65,
     "ciLow": 61.55,
     "ciHigh": 67.79,
@@ -6032,7 +6477,7 @@
    },
    {
     "system": "open-jev-2b",
-    "rank": 54,
+    "rank": 58,
     "tier": 6,
     "score": 59.44,
     "ciLow": 57.25,
@@ -6079,7 +6524,7 @@
   },
   "questionFormat": {
    "system": "jev-1.13.0",
-   "tier": 3,
+   "tier": 4,
    "tiers": 12
   },
   "labelReview": {
