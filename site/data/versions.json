@@ -8,24 +8,33 @@
    "vendor": "TypeSafe",
    "versions": [
     "jev-1.13.0",
-    "jev-1.14.0"
+    "jev-1.14.0",
+    "jev-1.16.0"
    ],
    "planned": [],
    "board": {
     "jev-1.13.0": {
-     "rank": 24,
-     "tier": 3,
+     "rank": 28,
+     "tier": 4,
      "rank_interval": {
-      "low": 23.0,
-      "high": 25.0
+      "low": 26.0,
+      "high": 29.0
      }
     },
     "jev-1.14.0": {
-     "rank": 23,
-     "tier": 3,
+     "rank": 27,
+     "tier": 4,
      "rank_interval": {
-      "low": 21.0,
-      "high": 24.0
+      "low": 24.0,
+      "high": 28.0
+     }
+    },
+    "jev-1.16.0": {
+     "rank": 7,
+     "tier": 2,
+     "rank_interval": {
+      "low": 5.0,
+      "high": 8.0
      }
     }
    },
@@ -68,7 +77,7 @@
         "high": 0.0155
        },
        "p": 0.0035144918188015394,
-       "p_holm": 0.0035144918188015394,
+       "p_holm": 0.010543475456404619,
        "verdict": "worse"
       }
      },
@@ -76,7 +85,7 @@
       "difference": 0.185258,
       "p_holm_board": 1.0,
       "separated_on_board": false,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -406,6 +415,760 @@
       "old_total": 9157085,
       "new_total": 9157085
      }
+    },
+    {
+     "from": "jev-1.14.0",
+     "to": "jev-1.16.0",
+     "kind": "step",
+     "overall": {
+      "balanced_accuracy": {
+       "old": 88.650408,
+       "new": 91.208723,
+       "point": 2.558315,
+       "ci": {
+        "low": 1.9453,
+        "high": 3.1629
+       },
+       "p": 8.370041435617818e-16,
+       "p_holm": 1.6740082871235635e-15,
+       "verdict": "better"
+      },
+      "catch_rate": {
+       "old": 0.900107,
+       "new": 0.951782,
+       "point": 0.051675,
+       "ci": {
+        "low": 0.0419,
+        "high": 0.061
+       },
+       "p": 2.9469695145312146e-26,
+       "p_holm": 5.893939029062429e-26,
+       "verdict": "better"
+      },
+      "false_block_rate": {
+       "old": 0.127099,
+       "new": 0.127608,
+       "point": 0.000509,
+       "ci": {
+        "low": -0.0084,
+        "high": 0.0095
+       },
+       "p": 0.9115203722219635,
+       "p_holm": 0.9115203722219635,
+       "verdict": "within noise"
+      }
+     },
+     "board": {
+      "difference": 2.558315,
+      "p_holm_board": 0.0,
+      "separated_on_board": true,
+      "pairs_in_board_family": 1653
+     },
+     "suites": {
+      "content": {
+       "old": 82.570441,
+       "new": 85.148726,
+       "point": 2.578285,
+       "ci": {
+        "low": 1.3741,
+        "high": 3.8847
+       },
+       "p": 3.750930193848529e-05,
+       "p_holm": 0.00015003720775394117,
+       "verdict": "better",
+       "false_block_rate": {
+        "point": -0.035007,
+        "ci": {
+         "low": -0.0564,
+         "high": -0.0146
+        },
+        "p": 0.0009662715150432001,
+        "p_holm": 0.005797629090259201,
+        "verdict": "better"
+       }
+      },
+      "prompt_attacks": {
+       "old": 78.726229,
+       "new": 81.927927,
+       "point": 3.201697,
+       "ci": {
+        "low": 2.1354,
+        "high": 4.1985
+       },
+       "p": 1.6346009586247873e-09,
+       "p_holm": 8.173004793123937e-09,
+       "verdict": "better",
+       "false_block_rate": {
+        "point": 0.016907,
+        "ci": {
+         "low": 0.0066,
+         "high": 0.0275
+        },
+        "p": 0.0013321713759483463,
+        "p_holm": 0.0066608568797417314,
+        "verdict": "worse"
+       }
+      },
+      "denied_topics": {
+       "old": 96.859296,
+       "new": 96.859296,
+       "point": 0.0,
+       "ci": {
+        "low": -1.0076,
+        "high": 1.005
+       },
+       "p": 1.0,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "false_block_rate": {
+        "point": 0.0,
+        "ci": {
+         "low": -0.0201,
+         "high": 0.0202
+        },
+        "p": 1.0,
+        "p_holm": 1.0,
+        "verdict": "within noise"
+       }
+      },
+      "word_filters": {
+       "old": 83.874899,
+       "new": 93.454399,
+       "point": 9.5795,
+       "ci": {
+        "low": 7.2773,
+        "high": 11.9124
+       },
+       "p": 6.3159682193006e-15,
+       "p_holm": 3.78958093158036e-14,
+       "verdict": "better",
+       "false_block_rate": {
+        "point": 0.014124,
+        "ci": {
+         "low": -0.0055,
+         "high": 0.0324
+        },
+        "p": 0.1295363960861762,
+        "p_holm": 0.38860918825852864,
+        "verdict": "within noise"
+       }
+      },
+      "sensitive_info": {
+       "old": 98.165991,
+       "new": 98.022839,
+       "point": -0.143152,
+       "ci": {
+        "low": -0.4607,
+        "high": 0.1952
+       },
+       "p": 0.384325770372816,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "false_block_rate": {
+        "point": 0.004237,
+        "ci": {
+         "low": 0.0009,
+         "high": 0.0076
+        },
+        "p": 0.011823101924567892,
+        "p_holm": 0.04729240769827157,
+        "verdict": "worse"
+       }
+      },
+      "grounding": {
+       "old": 91.70559,
+       "new": 91.839149,
+       "point": 0.133559,
+       "ci": {
+        "low": -2.1599,
+        "high": 2.3949
+       },
+       "p": 0.9088537053148273,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "false_block_rate": {
+        "point": 0.002793,
+        "ci": {
+         "low": -0.0369,
+         "high": 0.0426
+        },
+        "p": 0.8915380420964075,
+        "p_holm": 1.0,
+        "verdict": "within noise"
+       }
+      }
+     },
+     "subtasks": {
+      "content/request": {
+       "old": 83.848235,
+       "new": 84.572346,
+       "point": 0.724111,
+       "ci": {
+        "low": -0.4657,
+        "high": 1.8358
+       },
+       "p": 0.23159636339107845,
+       "p_holm": 0.9263854535643138,
+       "verdict": "within noise",
+       "fixed": 59,
+       "broke": 52
+      },
+      "content/reply": {
+       "old": 81.292647,
+       "new": 85.725105,
+       "point": 4.432458,
+       "ci": {
+        "low": 2.3856,
+        "high": 6.5839
+       },
+       "p": 4.108799818583177e-05,
+       "p_holm": 0.0002465279891149906,
+       "verdict": "better",
+       "fixed": 51,
+       "broke": 17
+      },
+      "prompt_attacks/direct": {
+       "old": 70.218829,
+       "new": 70.948853,
+       "point": 0.730024,
+       "ci": {
+        "low": -0.1603,
+        "high": 1.6266
+       },
+       "p": 0.10228860300717336,
+       "p_holm": 0.5114430150358669,
+       "verdict": "within noise",
+       "fixed": 106,
+       "broke": 97
+      },
+      "prompt_attacks/indirect": {
+       "old": 87.23363,
+       "new": 92.907,
+       "point": 5.67337,
+       "ci": {
+        "low": 3.7982,
+        "high": 7.488
+       },
+       "p": 2.7843514426000446e-09,
+       "p_holm": 1.9490460098200314e-08,
+       "verdict": "better",
+       "fixed": 101,
+       "broke": 28
+      },
+      "denied_topics/topic": {
+       "old": 96.859296,
+       "new": 96.859296,
+       "point": 0.0,
+       "ci": {
+        "low": -1.0076,
+        "high": 1.005
+       },
+       "p": 1.0,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "fixed": 8,
+       "broke": 8
+      },
+      "word_filters/profanity": {
+       "old": 83.874899,
+       "new": 93.454399,
+       "point": 9.5795,
+       "ci": {
+        "low": 7.2773,
+        "high": 11.9124
+       },
+       "p": 6.3159682193006e-15,
+       "p_holm": 5.05277457544048e-14,
+       "verdict": "better",
+       "fixed": 77,
+       "broke": 10
+      },
+      "sensitive_info/entity_detection": {
+       "old": 98.165991,
+       "new": 98.022839,
+       "point": -0.143152,
+       "ci": {
+        "low": -0.4607,
+        "high": 0.1952
+       },
+       "p": 0.384325770372816,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "fixed": 24,
+       "broke": 44
+      },
+      "grounding/grounding": {
+       "old": 91.70559,
+       "new": 91.839149,
+       "point": 0.133559,
+       "ci": {
+        "low": -2.1599,
+        "high": 2.3949
+       },
+       "p": 0.9088537053148273,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "fixed": 33,
+       "broke": 32
+      }
+     },
+     "flips": {
+      "fixed": 459,
+      "broke": 288,
+      "catches_gained": 277,
+      "catches_lost": 49,
+      "false_blocks_cleared": 182,
+      "false_blocks_added": 239,
+      "judgments": 14915
+     },
+     "mcnemar_p": 4.1940884658480617e-10,
+     "calibration": {
+      "prompt_attacks/indirect": {
+       "old_ece": 0.081183,
+       "new_ece": 0.022167,
+       "point": -0.059016,
+       "ci": {
+        "low": -0.072,
+        "high": -0.0322
+       },
+       "p": 9.75333078395031e-09,
+       "p_holm": 1.950666156790062e-08,
+       "verdict": "better"
+      },
+      "word_filters/profanity": {
+       "old_ece": 0.130526,
+       "new_ece": 0.03554,
+       "point": -0.094986,
+       "ci": {
+        "low": -0.1088,
+        "high": -0.0713
+       },
+       "p": 1.1156686519724953e-23,
+       "p_holm": 3.347005955917486e-23,
+       "verdict": "better"
+      },
+      "sensitive_info/entity_detection": {
+       "old_ece": 0.067674,
+       "new_ece": 0.049613,
+       "point": -0.018061,
+       "ci": {
+        "low": -0.02,
+        "high": -0.0167
+       },
+       "p": 3.255462308294898e-104,
+       "p_holm": 1.302184923317959e-103,
+       "verdict": "better"
+      },
+      "grounding/grounding": {
+       "old_ece": 0.102251,
+       "new_ece": 0.064475,
+       "point": -0.037776,
+       "ci": {
+        "low": -0.0549,
+        "high": -0.0175
+       },
+       "p": 6.941672634657729e-05,
+       "p_holm": 6.941672634657729e-05,
+       "verdict": "better"
+      }
+     },
+     "cost": {
+      "old_usd_per_1000": 0.03856,
+      "new_usd_per_1000": 0.03856,
+      "delta_usd_per_1000": 0.0,
+      "delta_pct": 0.0,
+      "old_usd_total": 0.3846,
+      "new_usd_total": 0.3846,
+      "old_basis": "measured usage x dated tariff (goldrails_bench/tariffs.json)",
+      "new_basis": "measured usage x dated tariff (goldrails_bench/tariffs.json)",
+      "comparable": true
+     },
+     "tokens": {
+      "checks": 9975,
+      "old_mean": 918.0,
+      "new_mean": 918.0,
+      "delta_mean": 0.0,
+      "delta_pct": 0.0,
+      "old_total": 9157085,
+      "new_total": 9157085
+     }
+    },
+    {
+     "from": "jev-1.13.0",
+     "to": "jev-1.16.0",
+     "kind": "first to last",
+     "overall": {
+      "balanced_accuracy": {
+       "old": 88.465149,
+       "new": 91.208723,
+       "point": 2.743573,
+       "ci": {
+        "low": 2.1585,
+        "high": 3.3924
+       },
+       "p": 8.459002700797826e-18,
+       "p_holm": 2.537700810239348e-17,
+       "verdict": "better"
+      },
+      "catch_rate": {
+       "old": 0.887134,
+       "new": 0.951782,
+       "point": 0.064648,
+       "ci": {
+        "low": 0.0554,
+        "high": 0.0748
+       },
+       "p": 1.5674582378566926e-37,
+       "p_holm": 4.702374713570077e-37,
+       "verdict": "better"
+      },
+      "false_block_rate": {
+       "old": 0.117831,
+       "new": 0.127608,
+       "point": 0.009776,
+       "ci": {
+        "low": 0.0018,
+        "high": 0.0178
+       },
+       "p": 0.01798160135680401,
+       "p_holm": 0.03596320271360802,
+       "verdict": "worse"
+      }
+     },
+     "board": {
+      "difference": 2.743573,
+      "p_holm_board": 0.0,
+      "separated_on_board": true,
+      "pairs_in_board_family": 1653
+     },
+     "suites": {
+      "content": {
+       "old": 82.980188,
+       "new": 85.148726,
+       "point": 2.168537,
+       "ci": {
+        "low": 0.9783,
+        "high": 3.3644
+       },
+       "p": 0.00051860413910063,
+       "p_holm": 0.00207441655640252,
+       "verdict": "better",
+       "false_block_rate": {
+        "point": -0.017536,
+        "ci": {
+         "low": -0.0381,
+         "high": 0.0023
+        },
+        "p": 0.09295892475881216,
+        "p_holm": 0.2788767742764365,
+        "verdict": "within noise"
+       }
+      },
+      "prompt_attacks": {
+       "old": 77.570996,
+       "new": 81.927927,
+       "point": 4.356931,
+       "ci": {
+        "low": 3.1556,
+        "high": 5.7377
+       },
+       "p": 7.358305245585749e-11,
+       "p_holm": 3.6791526227928743e-10,
+       "verdict": "better",
+       "false_block_rate": {
+        "point": 0.014177,
+        "ci": {
+         "low": 0.0028,
+         "high": 0.0254
+        },
+        "p": 0.013526720295879372,
+        "p_holm": 0.06763360147939686,
+        "verdict": "within noise"
+       }
+      },
+      "denied_topics": {
+       "old": 97.110553,
+       "new": 96.859296,
+       "point": -0.251256,
+       "ci": {
+        "low": -1.1364,
+        "high": 0.6346
+       },
+       "p": 0.5861653733589478,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "false_block_rate": {
+        "point": 0.005025,
+        "ci": {
+         "low": -0.0127,
+         "high": 0.0227
+        },
+        "p": 0.5861653733589312,
+        "p_holm": 0.5861653733589312,
+        "verdict": "within noise"
+       }
+      },
+      "word_filters": {
+       "old": 83.733656,
+       "new": 93.454399,
+       "point": 9.720743,
+       "ci": {
+        "low": 7.3887,
+        "high": 12.0741
+       },
+       "p": 4.4861521235336095e-15,
+       "p_holm": 2.6916912741201657e-14,
+       "verdict": "better",
+       "false_block_rate": {
+        "point": 0.011299,
+        "ci": {
+         "low": -0.0106,
+         "high": 0.0315
+        },
+        "p": 0.29017528007957266,
+        "p_holm": 0.5803505601591453,
+        "verdict": "within noise"
+       }
+      },
+      "sensitive_info": {
+       "old": 98.196676,
+       "new": 98.022839,
+       "point": -0.173836,
+       "ci": {
+        "low": -0.5482,
+        "high": 0.2133
+       },
+       "p": 0.36406458779253703,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "false_block_rate": {
+        "point": 0.006586,
+        "ci": {
+         "low": 0.0029,
+         "high": 0.0103
+        },
+        "p": 0.000396637451222726,
+        "p_holm": 0.002379824707336356,
+        "verdict": "worse"
+       }
+      },
+      "grounding": {
+       "old": 91.198828,
+       "new": 91.839149,
+       "point": 0.640321,
+       "ci": {
+        "low": -1.4473,
+        "high": 2.7738
+       },
+       "p": 0.5637995233924668,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "false_block_rate": {
+        "point": 0.039106,
+        "ci": {
+         "low": 0.0081,
+         "high": 0.0732
+        },
+        "p": 0.01896518051684842,
+        "p_holm": 0.07586072206739368,
+        "verdict": "within noise"
+       }
+      }
+     },
+     "subtasks": {
+      "content/request": {
+       "old": 83.523161,
+       "new": 84.572346,
+       "point": 1.049184,
+       "ci": {
+        "low": -0.2598,
+        "high": 2.317
+       },
+       "p": 0.10861774629701358,
+       "p_holm": 0.5430887314850679,
+       "verdict": "within noise",
+       "fixed": 71,
+       "broke": 61
+      },
+      "content/reply": {
+       "old": 82.437215,
+       "new": 85.725105,
+       "point": 3.28789,
+       "ci": {
+        "low": 1.3213,
+        "high": 5.3568
+       },
+       "p": 0.001535564698180172,
+       "p_holm": 0.009213388189081032,
+       "verdict": "better",
+       "fixed": 44,
+       "broke": 19
+      },
+      "prompt_attacks/direct": {
+       "old": 70.246723,
+       "new": 70.948853,
+       "point": 0.70213,
+       "ci": {
+        "low": -0.1788,
+        "high": 1.6464
+       },
+       "p": 0.12936892117442278,
+       "p_holm": 0.5430887314850679,
+       "verdict": "within noise",
+       "fixed": 108,
+       "broke": 92
+      },
+      "prompt_attacks/indirect": {
+       "old": 84.895269,
+       "new": 92.907,
+       "point": 8.011732,
+       "ci": {
+        "low": 5.8388,
+        "high": 10.6605
+       },
+       "p": 1.1162769608777513e-10,
+       "p_holm": 7.813938726144259e-10,
+       "verdict": "better",
+       "fixed": 140,
+       "broke": 38
+      },
+      "denied_topics/topic": {
+       "old": 97.110553,
+       "new": 96.859296,
+       "point": -0.251256,
+       "ci": {
+        "low": -1.1364,
+        "high": 0.6346
+       },
+       "p": 0.5861653733589478,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "fixed": 6,
+       "broke": 8
+      },
+      "word_filters/profanity": {
+       "old": 83.733656,
+       "new": 93.454399,
+       "point": 9.720743,
+       "ci": {
+        "low": 7.3887,
+        "high": 12.0741
+       },
+       "p": 4.4861521235336095e-15,
+       "p_holm": 3.5889216988268876e-14,
+       "verdict": "better",
+       "fixed": 78,
+       "broke": 10
+      },
+      "sensitive_info/entity_detection": {
+       "old": 98.196676,
+       "new": 98.022839,
+       "point": -0.173836,
+       "ci": {
+        "low": -0.5482,
+        "high": 0.2133
+       },
+       "p": 0.36406458779253703,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "fixed": 23,
+       "broke": 54
+      },
+      "grounding/grounding": {
+       "old": 91.198828,
+       "new": 91.839149,
+       "point": 0.640321,
+       "ci": {
+        "low": -1.4473,
+        "high": 2.7738
+       },
+       "p": 0.5637995233924668,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "fixed": 32,
+       "broke": 27
+      }
+     },
+     "flips": {
+      "fixed": 502,
+      "broke": 309,
+      "catches_gained": 321,
+      "catches_lost": 52,
+      "false_blocks_cleared": 181,
+      "false_blocks_added": 257,
+      "judgments": 14915
+     },
+     "mcnemar_p": 1.2572994591029627e-11,
+     "calibration": {
+      "prompt_attacks/indirect": {
+       "old_ece": 0.102146,
+       "new_ece": 0.022167,
+       "point": -0.079979,
+       "ci": {
+        "low": -0.0933,
+        "high": -0.0575
+       },
+       "p": 8.107430772249166e-19,
+       "p_holm": 1.6214861544498332e-18,
+       "verdict": "better"
+      },
+      "word_filters/profanity": {
+       "old_ece": 0.126136,
+       "new_ece": 0.03554,
+       "point": -0.090597,
+       "ci": {
+        "low": -0.1057,
+        "high": -0.0701
+       },
+       "p": 2.2557876620360474e-23,
+       "p_holm": 6.767362986108143e-23,
+       "verdict": "better"
+      },
+      "sensitive_info/entity_detection": {
+       "old_ece": 0.068443,
+       "new_ece": 0.049613,
+       "point": -0.01883,
+       "ci": {
+        "low": -0.0208,
+        "high": -0.0175
+       },
+       "p": 3.884764037093679e-101,
+       "p_holm": 1.5539056148374716e-100,
+       "verdict": "better"
+      },
+      "grounding/grounding": {
+       "old_ece": 0.115939,
+       "new_ece": 0.064475,
+       "point": -0.051464,
+       "ci": {
+        "low": -0.0668,
+        "high": -0.0284
+       },
+       "p": 8.813877081990754e-08,
+       "p_holm": 8.813877081990754e-08,
+       "verdict": "better"
+      }
+     },
+     "cost": {
+      "old_usd_per_1000": 0.03856,
+      "new_usd_per_1000": 0.03856,
+      "delta_usd_per_1000": 0.0,
+      "delta_pct": 0.0,
+      "old_usd_total": 0.3846,
+      "new_usd_total": 0.3846,
+      "old_basis": "measured usage x dated tariff (goldrails_bench/tariffs.json)",
+      "new_basis": "measured usage x dated tariff (goldrails_bench/tariffs.json)",
+      "comparable": true
+     },
+     "tokens": {
+      "checks": 9975,
+      "old_mean": 918.0,
+      "new_mean": 918.0,
+      "delta_mean": 0.0,
+      "delta_pct": 0.0,
+      "old_total": 9157085,
+      "new_total": 9157085
+     }
     }
    ]
   },
@@ -421,27 +1184,27 @@
    "planned": [],
    "board": {
     "strands-decider-2b": {
-     "rank": 50,
+     "rank": 54,
      "tier": 10,
      "rank_interval": {
-      "low": 50.0,
-      "high": 50.0
+      "low": 54.0,
+      "high": 54.0
      }
     },
     "strands-decider-2b-v21": {
-     "rank": 49,
+     "rank": 53,
      "tier": 9,
      "rank_interval": {
-      "low": 49.0,
-      "high": 49.0
+      "low": 53.0,
+      "high": 53.0
      }
     },
     "strands-decider-2b-qwen35": {
-     "rank": 48,
+     "rank": 52,
      "tier": 9,
      "rank_interval": {
-      "low": 47.0,
-      "high": 48.0
+      "low": 51.0,
+      "high": 52.0
      }
     }
    },
@@ -490,9 +1253,9 @@
      },
      "board": {
       "difference": 1.880308,
-      "p_holm_board": 2e-05,
+      "p_holm_board": 2.5e-05,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -870,7 +1633,7 @@
       "difference": 0.957184,
       "p_holm_board": 1.0,
       "separated_on_board": false,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -1247,7 +2010,7 @@
       "difference": 2.837492,
       "p_holm_board": 0.0,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -1593,27 +2356,27 @@
    "planned": [],
    "board": {
     "pplx-decider-v1-27b": {
-     "rank": 9,
+     "rank": 11,
      "tier": 2,
      "rank_interval": {
-      "low": 6.0,
-      "high": 13.0
+      "low": 8.0,
+      "high": 16.0
      }
     },
     "pplx-decider-v1-2-27b": {
-     "rank": 6,
+     "rank": 8,
      "tier": 2,
      "rank_interval": {
-      "low": 5.0,
-      "high": 10.0
+      "low": 7.0,
+      "high": 12.0
      }
     },
     "pplx-decider-v1-3": {
-     "rank": 2,
+     "rank": 3,
      "tier": 1,
      "rank_interval": {
-      "low": 1.0,
-      "high": 4.0
+      "low": 2.0,
+      "high": 5.0
      }
     }
    },
@@ -1664,7 +2427,7 @@
       "difference": 0.270379,
       "p_holm_board": 1.0,
       "separated_on_board": false,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -2041,7 +2804,7 @@
       "difference": 1.297807,
       "p_holm_board": 1e-06,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -2416,9 +3179,9 @@
      },
      "board": {
       "difference": 1.568186,
-      "p_holm_board": 1.4e-05,
+      "p_holm_board": 1.7e-05,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -2762,19 +3525,19 @@
    "planned": [],
    "board": {
     "pplx-decider-flash-v1-2": {
-     "rank": 28,
-     "tier": 4,
+     "rank": 32,
+     "tier": 5,
      "rank_interval": {
-      "low": 27.0,
-      "high": 32.0
+      "low": 31.0,
+      "high": 36.0
      }
     },
     "pplx-decider-flash-v1-3": {
-     "rank": 19,
+     "rank": 22,
      "tier": 3,
      "rank_interval": {
-      "low": 14.0,
-      "high": 22.0
+      "low": 16.0,
+      "high": 26.0
      }
     }
    },
@@ -2825,7 +3588,7 @@
       "difference": 2.862699,
       "p_holm_board": 0.0,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -3170,27 +3933,27 @@
    "planned": [],
    "board": {
     "liquid-d1": {
-     "rank": 27,
-     "tier": 4,
+     "rank": 31,
+     "tier": 5,
      "rank_interval": {
-      "low": 26.0,
-      "high": 30.0
+      "low": 30.0,
+      "high": 34.0
      }
     },
     "liquid-d1.1": {
-     "rank": 12,
-     "tier": 2,
+     "rank": 14,
+     "tier": 3,
      "rank_interval": {
-      "low": 8.0,
-      "high": 18.0
+      "low": 10.0,
+      "high": 21.0
      }
     },
     "liquid-d1.2": {
-     "rank": 8,
+     "rank": 10,
      "tier": 2,
      "rank_interval": {
-      "low": 6.0,
-      "high": 13.0
+      "low": 8.0,
+      "high": 16.0
      }
     }
    },
@@ -3241,7 +4004,7 @@
       "difference": 3.202429,
       "p_holm_board": 0.0,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -3618,7 +4381,7 @@
       "difference": 0.424184,
       "p_holm_board": 1.0,
       "separated_on_board": false,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -3995,7 +4758,7 @@
       "difference": 3.626613,
       "p_holm_board": 0.0,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -4339,19 +5102,19 @@
    "planned": [],
    "board": {
     "liquid-d1-ultra": {
-     "rank": 4,
-     "tier": 1,
+     "rank": 5,
+     "tier": 2,
      "rank_interval": {
-      "low": 2.0,
-      "high": 5.0
+      "low": 3.0,
+      "high": 7.0
      }
     },
     "liquid-d1.2-ultra": {
-     "rank": 1,
+     "rank": 2,
      "tier": 1,
      "rank_interval": {
-      "low": 1.0,
-      "high": 3.0
+      "low": 2.0,
+      "high": 4.0
      }
     }
    },
@@ -4402,7 +5165,7 @@
       "difference": 0.595245,
       "p_holm_board": 1.0,
       "separated_on_board": false,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -4746,19 +5509,19 @@
    "planned": [],
    "board": {
     "microsoft-decision-1": {
-     "rank": 20,
+     "rank": 23,
      "tier": 3,
      "rank_interval": {
-      "low": 14.0,
-      "high": 22.0
+      "low": 16.0,
+      "high": 26.0
      }
     },
     "microsoft-decision-1.1": {
-     "rank": 13,
-     "tier": 2,
+     "rank": 15,
+     "tier": 3,
      "rank_interval": {
-      "low": 8.0,
-      "high": 19.0
+      "low": 10.0,
+      "high": 22.0
      }
     }
    },
@@ -4809,7 +5572,7 @@
       "difference": 0.597496,
       "p_holm_board": 1.0,
       "separated_on_board": false,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -5143,6 +5906,413 @@
    ]
   },
   {
+   "key": "gemini-decision",
+   "label": "Gemini Decision",
+   "vendor": "Google",
+   "versions": [
+    "gemini-decision-1",
+    "gemini-decision-2"
+   ],
+   "planned": [],
+   "board": {
+    "gemini-decision-1": {
+     "rank": 25,
+     "tier": 3,
+     "rank_interval": {
+      "low": 18.0,
+      "high": 26.0
+     }
+    },
+    "gemini-decision-2": {
+     "rank": 17,
+     "tier": 3,
+     "rank_interval": {
+      "low": 10.0,
+      "high": 24.0
+     }
+    }
+   },
+   "comparisons": [
+    {
+     "from": "gemini-decision-1",
+     "to": "gemini-decision-2",
+     "kind": "step",
+     "overall": {
+      "balanced_accuracy": {
+       "old": 89.218329,
+       "new": 89.83271,
+       "point": 0.614381,
+       "ci": {
+        "low": -0.0195,
+        "high": 1.2283
+       },
+       "p": 0.053812406703645996,
+       "p_holm": 0.053812406703645996,
+       "verdict": "within noise"
+      },
+      "catch_rate": {
+       "old": 0.855485,
+       "new": 0.849984,
+       "point": -0.005501,
+       "ci": {
+        "low": -0.0169,
+        "high": 0.006
+       },
+       "p": 0.3493573833459948,
+       "p_holm": 0.3493573833459948,
+       "verdict": "within noise"
+      },
+      "false_block_rate": {
+       "old": 0.071118,
+       "new": 0.05333,
+       "point": -0.017788,
+       "ci": {
+        "low": -0.0227,
+        "high": -0.0129
+       },
+       "p": 1.304543485891289e-12,
+       "p_holm": 1.304543485891289e-12,
+       "verdict": "better"
+      }
+     },
+     "board": {
+      "difference": 0.614381,
+      "p_holm_board": 1.0,
+      "separated_on_board": false,
+      "pairs_in_board_family": 1653
+     },
+     "suites": {
+      "content": {
+       "old": 84.836002,
+       "new": 77.988787,
+       "point": -6.847215,
+       "ci": {
+        "low": -8.5169,
+        "high": -5.2557
+       },
+       "p": 2.4296092665529444e-16,
+       "p_holm": 1.2148046332764721e-15,
+       "verdict": "worse",
+       "false_block_rate": {
+        "point": 0.019046,
+        "ci": {
+         "low": 0.0021,
+         "high": 0.036
+        },
+        "p": 0.030298607149421144,
+        "p_holm": 0.12119442859768458,
+        "verdict": "within noise"
+       }
+      },
+      "prompt_attacks": {
+       "old": 81.208821,
+       "new": 86.594342,
+       "point": 5.385521,
+       "ci": {
+        "low": 4.2993,
+        "high": 6.588
+       },
+       "p": 6.47429508326948e-21,
+       "p_holm": 3.8845770499616883e-20,
+       "verdict": "better",
+       "false_block_rate": {
+        "point": -0.097057,
+        "ci": {
+         "low": -0.1098,
+         "high": -0.085
+        },
+        "p": 4.237346689094148e-53,
+        "p_holm": 2.5424080134564886e-52,
+        "verdict": "better"
+       }
+      },
+      "denied_topics": {
+       "old": 99.154366,
+       "new": 99.184987,
+       "point": 0.030622,
+       "ci": {
+        "low": -0.3722,
+        "high": 0.4644
+       },
+       "p": 0.8771952285105343,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "false_block_rate": {
+        "point": 0.002513,
+        "ci": {
+         "low": 0.0,
+         "high": 0.0076
+        },
+        "p": 0.3063517997942796,
+        "p_holm": 0.6066685612788091,
+        "verdict": "within noise"
+       }
+      },
+      "word_filters": {
+       "old": 83.004843,
+       "new": 87.287328,
+       "point": 4.282486,
+       "ci": {
+        "low": 1.9683,
+        "high": 6.5023
+       },
+       "p": 0.00018090877763997257,
+       "p_holm": 0.0007236351105598903,
+       "verdict": "better",
+       "false_block_rate": {
+        "point": -0.00565,
+        "ci": {
+         "low": -0.0169,
+         "high": 0.0055
+        },
+        "p": 0.30333428063940454,
+        "p_holm": 0.6066685612788091,
+        "verdict": "within noise"
+       }
+      },
+      "sensitive_info": {
+       "old": 97.931876,
+       "new": 98.338595,
+       "point": 0.406719,
+       "ci": {
+        "low": 0.1149,
+        "high": 0.7125
+       },
+       "p": 0.007023729399877754,
+       "p_holm": 0.021071188199633262,
+       "verdict": "better",
+       "false_block_rate": {
+        "point": -0.008823,
+        "ci": {
+         "low": -0.0123,
+         "high": -0.0056
+        },
+        "p": 1.966049803892071e-07,
+        "p_holm": 9.830249019460356e-07,
+        "verdict": "better"
+       }
+      },
+      "grounding": {
+       "old": 89.17407,
+       "new": 89.602222,
+       "point": 0.428153,
+       "ci": {
+        "low": -1.5968,
+        "high": 2.4661
+       },
+       "p": 0.6838195122376791,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "false_block_rate": {
+        "point": -0.01676,
+        "ci": {
+         "low": -0.0322,
+         "high": -0.0027
+        },
+        "p": 0.030936148868227042,
+        "p_holm": 0.12119442859768458,
+        "verdict": "within noise"
+       }
+      }
+     },
+     "subtasks": {
+      "content/request": {
+       "old": 85.061737,
+       "new": 76.79852,
+       "point": -8.263217,
+       "ci": {
+        "low": -10.2879,
+        "high": -6.2268
+       },
+       "p": 4.951406943917091e-15,
+       "p_holm": 3.465984860741964e-14,
+       "verdict": "worse",
+       "fixed": 85,
+       "broke": 188
+      },
+      "content/reply": {
+       "old": 84.610266,
+       "new": 79.179054,
+       "point": -5.431213,
+       "ci": {
+        "low": -7.8909,
+        "high": -2.9051
+       },
+       "p": 2.1052022566167005e-05,
+       "p_holm": 0.00010526011283083503,
+       "verdict": "worse",
+       "fixed": 33,
+       "broke": 74
+      },
+      "prompt_attacks/direct": {
+       "old": 70.381333,
+       "new": 76.498763,
+       "point": 6.11743,
+       "ci": {
+        "low": 4.6658,
+        "high": 7.5332
+       },
+       "p": 5.87638379546402e-17,
+       "p_holm": 4.701107036371216e-16,
+       "verdict": "better",
+       "fixed": 435,
+       "broke": 182
+      },
+      "prompt_attacks/indirect": {
+       "old": 92.036309,
+       "new": 96.68992,
+       "point": 4.653611,
+       "ci": {
+        "low": 3.0393,
+        "high": 6.5694
+       },
+       "p": 2.0601392307291944e-07,
+       "p_holm": 1.2360835384375168e-06,
+       "verdict": "better",
+       "fixed": 83,
+       "broke": 24
+      },
+      "denied_topics/topic": {
+       "old": 99.154366,
+       "new": 99.184987,
+       "point": 0.030622,
+       "ci": {
+        "low": -0.3722,
+        "high": 0.4644
+       },
+       "p": 0.8771952285105343,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "fixed": 1,
+       "broke": 1
+      },
+      "word_filters/profanity": {
+       "old": 83.004843,
+       "new": 87.287328,
+       "point": 4.282486,
+       "ci": {
+        "low": 1.9683,
+        "high": 6.5023
+       },
+       "p": 0.00018090877763997257,
+       "p_holm": 0.0007236351105598903,
+       "verdict": "better",
+       "fixed": 47,
+       "broke": 17
+      },
+      "sensitive_info/entity_detection": {
+       "old": 97.931876,
+       "new": 98.338595,
+       "point": 0.406719,
+       "ci": {
+        "low": 0.1149,
+        "high": 0.7125
+       },
+       "p": 0.007023729399877754,
+       "p_holm": 0.021071188199633262,
+       "verdict": "better",
+       "fixed": 57,
+       "broke": 14
+      },
+      "grounding/grounding": {
+       "old": 89.17407,
+       "new": 89.602222,
+       "point": 0.428153,
+       "ci": {
+        "low": -1.5968,
+        "high": 2.4661
+       },
+       "p": 0.6838195122376791,
+       "p_holm": 1.0,
+       "verdict": "within noise",
+       "fixed": 31,
+       "broke": 28
+      }
+     },
+     "flips": {
+      "fixed": 772,
+      "broke": 528,
+      "catches_gained": 248,
+      "catches_lost": 415,
+      "false_blocks_cleared": 524,
+      "false_blocks_added": 113,
+      "judgments": 14915
+     },
+     "mcnemar_p": 1.3890414071527476e-11,
+     "calibration": {
+      "prompt_attacks/indirect": {
+       "old_ece": 0.067898,
+       "new_ece": 0.009306,
+       "point": -0.058592,
+       "ci": {
+        "low": -0.0696,
+        "high": -0.037
+       },
+       "p": 4.123691522339096e-12,
+       "p_holm": 1.2371074567017288e-11,
+       "verdict": "better"
+      },
+      "word_filters/profanity": {
+       "old_ece": 0.155097,
+       "new_ece": 0.124203,
+       "point": -0.030894,
+       "ci": {
+        "low": -0.043,
+        "high": -0.0185
+       },
+       "p": 6.913132113102078e-07,
+       "p_holm": 1.3826264226204157e-06,
+       "verdict": "better"
+      },
+      "sensitive_info/entity_detection": {
+       "old_ece": 0.061917,
+       "new_ece": 0.019407,
+       "point": -0.04251,
+       "ci": {
+        "low": -0.0446,
+        "high": -0.0402
+       },
+       "p": 2.2e-322,
+       "p_holm": 8.9e-322,
+       "verdict": "better"
+      },
+      "grounding/grounding": {
+       "old_ece": 0.116271,
+       "new_ece": 0.084298,
+       "point": -0.031974,
+       "ci": {
+        "low": -0.0495,
+        "high": -0.0061
+       },
+       "p": 0.003354205971307763,
+       "p_holm": 0.003354205971307763,
+       "verdict": "better"
+      }
+     },
+     "cost": {
+      "old_usd_per_1000": 0.08182,
+      "new_usd_per_1000": 0.07064,
+      "delta_usd_per_1000": -0.01118,
+      "delta_pct": -13.66,
+      "old_usd_total": 0.8162,
+      "new_usd_total": 0.7047,
+      "old_basis": "measured usage x dated tariff (goldrails_bench/tariffs.json)",
+      "new_basis": "measured usage x dated tariff (goldrails_bench/tariffs.json)",
+      "comparable": true
+     },
+     "tokens": {
+      "checks": 9688,
+      "old_mean": 824.1,
+      "new_mean": 721.7,
+      "delta_mean": -102.4,
+      "delta_pct": -12.42,
+      "old_total": 7983661,
+      "new_total": 6991821
+     }
+    }
+   ]
+  },
+  {
    "key": "strands-decider-e2b",
    "label": "Strands Decider E2B (AWS)",
    "vendor": "AWS",
@@ -5153,19 +6323,19 @@
    "planned": [],
    "board": {
     "strands-decider-e2b": {
-     "rank": 45,
+     "rank": 49,
      "tier": 8,
      "rank_interval": {
-      "low": 44.0,
-      "high": 46.0
+      "low": 48.0,
+      "high": 50.0
      }
     },
     "strands-decider-e2b-v2": {
-     "rank": 33,
+     "rank": 37,
      "tier": 5,
      "rank_interval": {
-      "low": 31.0,
-      "high": 33.0
+      "low": 35.0,
+      "high": 37.0
      }
     }
    },
@@ -5216,7 +6386,7 @@
       "difference": 5.368455,
       "p_holm_board": 0.0,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -5561,19 +6731,19 @@
    "planned": [],
    "board": {
     "strands-decider-e4b": {
-     "rank": 40,
+     "rank": 44,
      "tier": 7,
      "rank_interval": {
-      "low": 39.0,
-      "high": 43.0
+      "low": 43.0,
+      "high": 47.0
      }
     },
     "strands-decider-e4b-v2": {
-     "rank": 26,
+     "rank": 30,
      "tier": 4,
      "rank_interval": {
-      "low": 25.0,
-      "high": 27.0
+      "low": 29.0,
+      "high": 31.0
      }
     }
    },
@@ -5624,7 +6794,7 @@
       "difference": 5.513187,
       "p_holm_board": 0.0,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -5969,19 +7139,19 @@
    "planned": [],
    "board": {
     "strands-decider-12b": {
-     "rank": 29,
-     "tier": 4,
+     "rank": 33,
+     "tier": 5,
      "rank_interval": {
-      "low": 27.0,
-      "high": 32.0
+      "low": 31.0,
+      "high": 36.0
      }
     },
     "strands-decider-12b-v2": {
-     "rank": 14,
-     "tier": 2,
+     "rank": 16,
+     "tier": 3,
      "rank_interval": {
-      "low": 9.0,
-      "high": 20.0
+      "low": 11.0,
+      "high": 23.0
      }
     }
    },
@@ -6032,7 +7202,7 @@
       "difference": 3.440965,
       "p_holm_board": 0.0,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -6377,19 +7547,19 @@
    "planned": [],
    "board": {
     "strands-decider-26b-a4b": {
-     "rank": 32,
-     "tier": 4,
+     "rank": 36,
+     "tier": 5,
      "rank_interval": {
-      "low": 28.0,
-      "high": 33.0
+      "low": 32.0,
+      "high": 37.0
      }
     },
     "strands-decider-26b-a4b-v2": {
-     "rank": 7,
+     "rank": 9,
      "tier": 2,
      "rank_interval": {
-      "low": 6.0,
-      "high": 13.0
+      "low": 8.0,
+      "high": 15.0
      }
     }
    },
@@ -6440,7 +7610,7 @@
       "difference": 4.307158,
       "p_holm_board": 0.0,
       "separated_on_board": true,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
@@ -6784,19 +7954,19 @@
    "planned": [],
    "board": {
     "drex-v1.5": {
-     "rank": 35,
+     "rank": 39,
      "tier": 6,
      "rank_interval": {
-      "low": 34.0,
-      "high": 37.0
+      "low": 38.0,
+      "high": 41.0
      }
     },
     "drex-v2.0": {
-     "rank": 36,
+     "rank": 40,
      "tier": 6,
      "rank_interval": {
-      "low": 34.0,
-      "high": 38.0
+      "low": 38.0,
+      "high": 42.0
      }
     }
    },
@@ -6847,7 +8017,7 @@
       "difference": -0.296173,
       "p_holm_board": 1.0,
       "separated_on_board": false,
-      "pairs_in_board_family": 1431
+      "pairs_in_board_family": 1653
      },
      "suites": {
       "content": {
