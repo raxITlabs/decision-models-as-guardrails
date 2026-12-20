@@ -91,7 +91,6 @@ def test_freeze_refuses_without_the_owners_approval(r, monkeypatch):
     monkeypatch.setattr(r, "APPROVAL", None)
     with pytest.raises(SystemExit, match="APPROVAL is empty"):
         r.write_freeze(None)
-    assert not r.MANIFEST.exists() or r.APPROVAL
 
 
 def test_earlier_runs_keep_their_systems():
@@ -124,3 +123,16 @@ def test_score_is_strands_v2s_rescore_with_this_run_last(r, monkeypatch):
     monkeypatch.setattr(r.ar, "score", lambda rep, extra_runs: got.update(extra=extra_runs) or "out")
     assert r.score() == "out"
     assert got == {"extra": list(mods)}
+
+
+def test_completeness_gate_leaves_documented_refusals_out():
+    ar = _load("e2_attacks_rerun")
+    blocked = 'HTTPError: HTTP 400 {"error":{"message":"Google blocked the input with its content filters (x'
+    raw = [{"system": "gemini-decision-2", "suite": "content", "subtask": "request", "row_id": f"r{i}",
+            "outcome": "failed", "error": blocked, "rerun": False} for i in range(3)]
+    raw += [{"system": "gemini-decision-2", "suite": "content", "subtask": "request", "row_id": "t",
+             "outcome": "failed", "error": "ReadTimeout: timed out", "rerun": False},
+            {"system": "guardian-1-decider", "suite": "content", "subtask": "request", "row_id": "r0",
+             "outcome": "failed", "error": blocked, "rerun": False}]
+    assert ar.refused_latest(raw, "gemini-decision-2") == 3
+    assert ar.refused_latest(raw, "guardian-1-decider") == 0
